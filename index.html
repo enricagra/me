@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#020617">
-  <meta name="description" content="Problem-solving across n8n workflow automation, local LLM pipelines, BPMN/Agile process alignment, healthcare EMR systems, and resilient infrastructure.">
+  <meta name="description" content="Problem-solving across n8n workflow automation, local LLM pipelines, BPMN/Agile process alignment, healthcare EMR systems, troubleshooting, and SWOT strategy.">
   <meta name="author" content="Enric Jeims Agra">
   <meta name="robots" content="index, follow">
   <title>Enric Jeims Agra — Automation, Process &amp; Infrastructure</title>
@@ -29,6 +29,8 @@
     :root {
       --primary: #38bdf8;
       --accent: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
       --mikrotik-red: #ee0000;
       --bg: #020617;
       --surface: #0b1222;
@@ -73,8 +75,29 @@
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
     nav { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 0 18px; gap: 12px; }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .logo { font-family: var(--mono); font-size: .88rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); }
     .logo strong { color: var(--primary); font-weight: 500; }
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(15,23,42,.95);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .mode-btn {
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font: 600 .8rem var(--body);
+      transition: var(--transition);
+    }
+    .mode-btn:hover { color: var(--text); }
+    .mode-btn.active { background: var(--primary); color: var(--bg); font-weight: 700; }
     .status-pill {
       cursor: pointer;
       background: rgba(16,185,129,.12);
@@ -107,7 +130,7 @@
     .tab-btn:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-1px); }
     .tab-btn.active { background: var(--primary); color: var(--bg); border-color: var(--primary); font-weight: 700; box-shadow: 0 6px 18px rgba(56,189,248,.22); }
     .tab-btn:focus-visible, .skill-card:focus-visible, .blog-card:focus-visible, .social-btn:focus-visible, .status-pill:focus-visible,
-    .scenario-tab:focus-visible, .diagnostic-option:focus-visible, .step-pill:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .scenario-tab:focus-visible, .diagnostic-option:focus-visible, .step-pill:focus-visible, .mode-btn:focus-visible, .swot-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
@@ -226,6 +249,68 @@
     .step-detail-box h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
     .step-detail-box p { font-size: .92rem; line-height: 1.65; color: var(--text-soft); }
 
+    /* Dedicated Troubleshooting & SWOT Section */
+    .lab-section { margin: 48px 0; display: grid; gap: 22px; }
+    .lab-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 55px rgba(0,0,0,.22);
+    }
+    .lab-card h2 { font-family: var(--display); font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: 8px; }
+    .lab-card > p { color: var(--text-soft); font-size: .94rem; margin-bottom: 18px; max-width: 760px; }
+    .cmd-guide {
+      background: rgba(2,6,23,.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .cmd-guide ol { padding-left: 20px; color: var(--text-soft); font-size: .92rem; display: grid; gap: 6px; }
+    .cmd-guide code { font-family: var(--mono); font-size: .84rem; color: var(--primary); background: rgba(56,189,248,.1); padding: 2px 7px; border-radius: 6px; }
+    .ping-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .ping-terminal {
+      font-family: var(--mono);
+      font-size: .82rem;
+      line-height: 1.65;
+      background: #010409;
+      border: 1px solid rgba(148,163,184,.22);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: var(--text-soft);
+      white-space: pre-wrap;
+    }
+    .ping-ok { color: var(--accent); font-weight: 500; }
+    .ping-warn { color: var(--warn); font-weight: 500; }
+    .ping-err { color: var(--danger); font-weight: 500; }
+
+    .swot-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .swot-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,.025);
+      color: var(--text-soft);
+      padding: 12px 14px;
+      text-align: left;
+      font: 700 .9rem var(--body);
+      transition: var(--transition);
+    }
+    .swot-btn span { display: block; font-family: var(--mono); font-size: .72rem; font-weight: 400; color: var(--text-dim); margin-top: 2px; }
+    .swot-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .swot-btn.active { border-color: var(--primary); background: rgba(56,189,248,.14); color: var(--text); }
+    .swot-box {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      background: rgba(2,6,23,.55);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .swot-box h3 { font-size: 1.04rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .swot-box p { font-size: .92rem; color: var(--text-soft); margin-bottom: 10px; }
+    .swot-box ul { padding-left: 20px; display: grid; gap: 6px; font-size: .9rem; color: var(--text-soft); }
+
     footer { padding: 36px 0 44px; border-top: 1px solid var(--border); text-align: left; }
     .footer-copy { font-family: var(--mono); font-size: .76rem; color: var(--text-dim); letter-spacing: .06em; }
     .socials { display: flex; justify-content: flex-start; gap: 12px; margin-top: 18px; }
@@ -248,8 +333,9 @@
       .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
       .blog-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
       .panel-inner { padding: 36px; }
-      .walkthrough { padding: 34px 36px; }
+      .walkthrough, .lab-card { padding: 34px 36px; }
       .diagnostic-options { grid-template-columns: repeat(3, 1fr); }
+      .swot-tabs { grid-template-columns: repeat(4, 1fr); }
       footer { display: flex; justify-content: space-between; align-items: center; }
       .socials { margin-top: 0; }
     }
@@ -274,10 +360,16 @@
   <div class="container">
     <nav aria-label="Primary">
       <div class="logo">ENRIC JEIMS <strong>AGRA</strong></div>
-      <button class="status-pill" type="button" aria-label="Show availability details" title="Toggle availability status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="status-label">Active &amp; Available</span>
-      </button>
+      <div class="nav-actions">
+        <div class="mode-switch" role="group" aria-label="Page view mode">
+          <button type="button" class="mode-btn active" id="mode-all" data-mode="all">Full View</button>
+          <button type="button" class="mode-btn" id="mode-lab" data-mode="lab">Troubleshooting &amp; SWOT</button>
+        </div>
+        <button class="status-pill" type="button" aria-label="Show availability details" title="Toggle availability status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-label">Active &amp; Available</span>
+        </button>
+      </div>
     </nav>
 
     <main>
@@ -287,142 +379,191 @@
         <p class="hero-desc">MBA/MHM &amp; Systems Engineer helping teams untangle manual workflows, noisy alerts, and process bottlenecks through n8n automation, local LLM pipelines, BPMN/Agile alignment, and resilient infrastructure.</p>
       </section>
 
-      <div class="tabs-container">
-        <div class="tab-bar" role="tablist" aria-label="Areas of expertise">
-          <button class="tab-btn active" id="tab-cloud" role="tab" aria-selected="true" aria-controls="cloud" tabindex="0" data-tab="cloud">Cloud &amp; Systems</button>
-          <button class="tab-btn" id="tab-network" role="tab" aria-selected="false" aria-controls="network" tabindex="-1" data-tab="network">ISP &amp; Core Network</button>
-          <button class="tab-btn" id="tab-mgmt" role="tab" aria-selected="false" aria-controls="mgmt" tabindex="-1" data-tab="mgmt">Process &amp; Strategy</button>
+      <div class="portfolio-main">
+        <div class="tabs-container">
+          <div class="tab-bar" role="tablist" aria-label="Areas of expertise">
+            <button class="tab-btn active" id="tab-cloud" role="tab" aria-selected="true" aria-controls="cloud" tabindex="0" data-tab="cloud">Cloud &amp; Systems</button>
+            <button class="tab-btn" id="tab-network" role="tab" aria-selected="false" aria-controls="network" tabindex="-1" data-tab="network">ISP &amp; Core Network</button>
+            <button class="tab-btn" id="tab-mgmt" role="tab" aria-selected="false" aria-controls="mgmt" tabindex="-1" data-tab="mgmt">Process &amp; Strategy</button>
+          </div>
         </div>
-      </div>
 
-      <div class="tab-content">
-        <section id="cloud" class="tab-panel active" role="tabpanel" aria-labelledby="tab-cloud" tabindex="0">
-          <div class="panel-inner">
-            <h2>Cloud &amp; Systems Engineering</h2>
-            <p>Click any capability card to view how it supports reliable operations.</p>
-            <div class="skills-grid">
-              <button class="skill-card" style="--card-color:#FF9900" aria-expanded="false" aria-controls="detail-aws"><div class="skill-card-head"><i class="fab fa-aws skill-icon" style="color:#FF9900" aria-hidden="true"></i><h3>AWS Cloud</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-aws">Infrastructure design, Infrastructure as Code, and governance guardrails for repeatable deployments.</span></button>
-              <button class="skill-card" style="--card-color:#0078D4" aria-expanded="false" aria-controls="detail-azure"><div class="skill-card-head"><i class="fab fa-microsoft skill-icon" style="color:#0078D4" aria-hidden="true"></i><h3>Azure &amp; Microsoft Ops</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-azure">ARM templates, identity governance, and workflow automation across enterprise environments.</span></button>
-              <button class="skill-card" style="--card-color:#FCC624" aria-expanded="false" aria-controls="detail-rhel"><div class="skill-card-head"><i class="fab fa-linux skill-icon" style="color:#FCC624" aria-hidden="true"></i><h3>Linux &amp; LXC Workloads</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-rhel">RHEL and Proxmox/LXC administration, system hardening, and clean service isolation.</span></button>
-              <button class="skill-card" style="--card-color:#4EAA25" aria-expanded="false" aria-controls="detail-bash"><div class="skill-card-head"><i class="fas fa-terminal skill-icon" style="color:#4EAA25" aria-hidden="true"></i><h3>Automation &amp; Scripting</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-bash">Bash scripting, n8n pipelines, and telemetry checks that remove repetitive manual tasks.</span></button>
+        <div class="tab-content">
+          <section id="cloud" class="tab-panel active" role="tabpanel" aria-labelledby="tab-cloud" tabindex="0">
+            <div class="panel-inner">
+              <h2>Cloud &amp; Systems Engineering</h2>
+              <p>Click any capability card to view how it supports reliable operations.</p>
+              <div class="skills-grid">
+                <button class="skill-card" style="--card-color:#FF9900" aria-expanded="false" aria-controls="detail-aws"><div class="skill-card-head"><i class="fab fa-aws skill-icon" style="color:#FF9900" aria-hidden="true"></i><h3>AWS Cloud</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-aws">Infrastructure design, Infrastructure as Code, and governance guardrails for repeatable deployments.</span></button>
+                <button class="skill-card" style="--card-color:#0078D4" aria-expanded="false" aria-controls="detail-azure"><div class="skill-card-head"><i class="fab fa-microsoft skill-icon" style="color:#0078D4" aria-hidden="true"></i><h3>Azure &amp; Microsoft Ops</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-azure">ARM templates, identity governance, and workflow automation across enterprise environments.</span></button>
+                <button class="skill-card" style="--card-color:#FCC624" aria-expanded="false" aria-controls="detail-rhel"><div class="skill-card-head"><i class="fab fa-linux skill-icon" style="color:#FCC624" aria-hidden="true"></i><h3>Linux &amp; LXC Workloads</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-rhel">RHEL and Proxmox/LXC administration, system hardening, and clean service isolation.</span></button>
+                <button class="skill-card" style="--card-color:#4EAA25" aria-expanded="false" aria-controls="detail-bash"><div class="skill-card-head"><i class="fas fa-terminal skill-icon" style="color:#4EAA25" aria-hidden="true"></i><h3>Automation &amp; Scripting</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-bash">Bash scripting, n8n pipelines, and telemetry checks that remove repetitive manual tasks.</span></button>
+              </div>
+            </div>
+          </section>
+
+          <section id="network" class="tab-panel" role="tabpanel" aria-labelledby="tab-network" tabindex="0" hidden>
+            <div class="panel-inner">
+              <h2>ISP &amp; Core Networking</h2>
+              <p>Click any capability card to view focus areas in routing, access, and resilience.</p>
+              <div class="skills-grid">
+                <button class="skill-card" style="--card-color:#ee0000" aria-expanded="false" aria-controls="detail-mikrotik"><div class="skill-card-head"><svg class="mt-logo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,5 93.3,30 93.3,80 50,105 6.7,80 6.7,30" fill="var(--mikrotik-red)"/><path d="M28,75 L28,35 L50,58 L72,35 L72,75" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>MikroTik RouterOS</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-mikrotik">Core routing, dual-ISP failover, QoS traffic shaping, and interface diagnostics.</span></button>
+                <button class="skill-card" style="--card-color:#38bdf8" aria-expanded="false" aria-controls="detail-fttx"><div class="skill-card-head"><i class="fas fa-bolt skill-icon" style="color:#38bdf8" aria-hidden="true"></i><h3>FTTx / Last-Mile</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-fttx">Fiber access, OLT operations, and last-mile delivery stability.</span></button>
+                <button class="skill-card" style="--card-color:#1679A7" aria-expanded="false" aria-controls="detail-security"><div class="skill-card-head"><i class="fas fa-shield-halved skill-icon" style="color:#1679A7" aria-hidden="true"></i><h3>Network Security</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-security">Network segmentation, firewall policy, and telemetry-backed incident visibility.</span></button>
+                <button class="skill-card" style="--card-color:#818cf8" aria-expanded="false" aria-controls="detail-richerlink"><div class="skill-card-head"><i class="fas fa-broadcast-tower skill-icon" style="color:#818cf8" aria-hidden="true"></i><h3>Access &amp; Transport</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-richerlink">Optical transport and access network reliability across distributed sites.</span></button>
+              </div>
+            </div>
+          </section>
+
+          <section id="mgmt" class="tab-panel" role="tabpanel" aria-labelledby="tab-mgmt" tabindex="0" hidden>
+            <div class="panel-inner">
+              <h2>Business Analysis, Process &amp; Strategy</h2>
+              <p>Click any capability card to see how business analysis connects with technical execution.</p>
+              <div class="skills-grid">
+                <button class="skill-card" style="--card-color:#ef4444" aria-expanded="false" aria-controls="detail-hospital"><div class="skill-card-head"><i class="fas fa-hospital-user skill-icon" style="color:#ef4444" aria-hidden="true"></i><h3>Healthcare &amp; EMR Ops</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-hospital">Streamlining clinical/admin workflows and on-premises specialty EMR solutions with data privacy in mind.</span></button>
+                <button class="skill-card" style="--card-color:#f97316" aria-expanded="false" aria-controls="detail-strategy"><div class="skill-card-head"><i class="fas fa-chess-knight skill-icon" style="color:#f97316" aria-hidden="true"></i><h3>BPMN &amp; Process Design</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-strategy">Mapping real handoffs, spotting bottlenecks early, and aligning workflows with business goals.</span></button>
+                <button class="skill-card" style="--card-color:#22c55e" aria-expanded="false" aria-controls="detail-finance"><div class="skill-card-head"><i class="fas fa-chart-line skill-icon" style="color:#22c55e" aria-hidden="true"></i><h3>Agile &amp; Value Delivery</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-finance">Translating stakeholder needs into iterative backlog slices with measurable operational impact.</span></button>
+                <button class="skill-card" style="--card-color:#a855f7" aria-expanded="false" aria-controls="detail-leadership"><div class="skill-card-head"><i class="fas fa-users-gear skill-icon" style="color:#a855f7" aria-hidden="true"></i><h3>Stakeholder Alignment</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-leadership">Bridging leadership priorities, end-user habits, and engineering trade-offs smoothly.</span></button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="section-header reveal" aria-labelledby="solutions-title">
+          <h2 id="solutions-title">Core Problem-Solving Pillars</h2>
+          <p>How automation, local AI, process analysis, and healthcare workflows come together in practice.</p>
+        </section>
+        <div class="blog-grid reveal">
+          <div class="blog-card">
+            <div class="badge-row"><span class="tag-pill">n8n Automation</span><span class="tag-pill">Local LLM</span></div>
+            <h3>Event-Driven Triage &amp; Daily Ops Briefings</h3>
+            <p>Connects monitoring and operational signals into n8n workflows that group alerts and use local models to draft concise summaries—reducing manual checking while keeping sensitive data inside your environment.</p>
+            <div class="outcome-note">Outcome: Faster triage and calmer daily operations without external data leaks.</div>
+          </div>
+          <div class="blog-card">
+            <div class="badge-row"><span class="tag-pill">Business Analysis</span><span class="tag-pill">BPMN &amp; Agile</span><span class="tag-pill">EMR</span></div>
+            <h3>Process Clarity &amp; On-Premises EMR Workflows</h3>
+            <p>Turns fragmented clinic or team handoffs into clear BPMN flows and Agile increments, including custom on-premises specialty EMR and local AI concepts built around real staff routines and data privacy.</p>
+            <div class="outcome-note">Outcome: Less rework, clear ownership, and software that fits real workflows.</div>
+          </div>
+        </div>
+
+        <section class="walkthrough reveal" aria-labelledby="walkthrough-title">
+          <h2 id="walkthrough-title">Interactive Problem-Solving Walkthrough</h2>
+          <p class="walkthrough-intro">Switch scenarios and step through how each operational problem is analyzed and solved.</p>
+
+          <div class="scenario-tabs" role="tablist" aria-label="Problem-solving scenarios">
+            <button class="scenario-tab active" id="scenario-a-tab" role="tab" aria-selected="true" aria-controls="scenario-a" tabindex="0" data-scenario="scenario-a">n8n + Local LLM Triage</button>
+            <button class="scenario-tab" id="scenario-b-tab" role="tab" aria-selected="false" aria-controls="scenario-b" tabindex="-1" data-scenario="scenario-b">BPMN &amp; Agile EMR Flow</button>
+            <button class="scenario-tab" id="scenario-c-tab" role="tab" aria-selected="false" aria-controls="scenario-c" tabindex="-1" data-scenario="scenario-c">Silent Throughput Drop</button>
+          </div>
+
+          <div id="scenario-a" class="scenario-panel active" role="tabpanel" aria-labelledby="scenario-a-tab" tabindex="0">
+            <div class="scenario-copy">
+              <h3>Scenario 1 — Too Many Raw Alerts, Not Enough Context</h3>
+              <p>Pick a triage approach below to see the trade-off before automating:</p>
+            </div>
+            <div class="diagnostic-options" aria-label="Choose a triage approach">
+              <button type="button" class="diagnostic-option" data-choice="mute">Mute non-critical alerts</button>
+              <button type="button" class="diagnostic-option" data-choice="cloud-llm">Send all logs to external cloud AI</button>
+              <button type="button" class="diagnostic-option" data-choice="n8n-local">Correlate in n8n + summarize via local LLM</button>
+            </div>
+            <div class="decision-result" id="decision-result" role="status" aria-live="polite">
+              <strong id="decision-label"></strong>
+              <p id="decision-text"></p>
+            </div>
+          </div>
+
+          <div id="scenario-b" class="scenario-panel" role="tabpanel" aria-labelledby="scenario-b-tab" tabindex="0" hidden>
+            <div class="scenario-copy">
+              <h3>Scenario 2 — Fragmented Clinic / Ops Workflow to BPMN &amp; Agile</h3>
+              <p>Click a stage to see how a messy specialty EMR or operational process becomes a shipped improvement:</p>
+            </div>
+            <div class="stepper-controls" role="group" aria-label="BPMN and Agile steps">
+              <button type="button" class="step-pill active" data-target="b-detail" data-kicker="Step 1 · Discover &amp; Map (BPMN)" data-title="Expose actual handoffs and bottlenecks" data-body="Walk through real staff steps, wait states, and data entry duplicates before proposing tools or screens.">1. Map with BPMN</button>
+              <button type="button" class="step-pill" data-target="b-detail" data-kicker="Step 2 · Prioritize &amp; Scope (Agile)" data-title="Slice into focused, low-risk iterations" data-body="Turn stakeholder requirements into clear acceptance criteria and ship the highest-impact workflow first.">2. Slice with Agile</button>
+              <button type="button" class="step-pill" data-target="b-detail" data-kicker="Step 3 · Keep Data Local &amp; Verify" data-title="Protect sensitive records and measure relief" data-body="Keep clinical/operational data on-premises and validate that turnaround time and user friction actually improve.">3. Validate &amp; Govern</button>
+            </div>
+            <div class="step-detail-box" id="b-detail">
+              <span class="step-kicker">Step 1 · Discover &amp; Map (BPMN)</span>
+              <h4>Expose actual handoffs and bottlenecks</h4>
+              <p>Walk through real staff steps, wait states, and data entry duplicates before proposing tools or screens.</p>
+            </div>
+          </div>
+
+          <div id="scenario-c" class="scenario-panel" role="tabpanel" aria-labelledby="scenario-c-tab" tabindex="0" hidden>
+            <div class="scenario-copy">
+              <h3>Scenario 3 — Silent Throughput Drop on a Resilient Stack</h3>
+              <p>Click a stage to trace how a 1Gbps-to-100Mbps link downgrade is isolated cleanly:</p>
+            </div>
+            <div class="stepper-controls" role="group" aria-label="Troubleshooting steps">
+              <button type="button" class="step-pill active" data-target="c-detail" data-kicker="Step 1 · Baseline &amp; Telemetry" data-title="Compare live throughput against normal baseline" data-body="Confirm whether the issue is a full outage or silent degradation while core routing and HA nodes stay up.">1. Check Baseline</button>
+              <button type="button" class="step-pill" data-target="c-detail" data-kicker="Step 2 · Scope &amp; Isolate" data-title="Inspect link negotiation at the WAN boundary" data-body="Avoid random reboots or chasing unrelated LAN hosts; verify physical link speed, duplex, and interface state.">2. Isolate Link</button>
+              <button type="button" class="step-pill" data-target="c-detail" data-kicker="Step 3 · Restore &amp; Retain" data-title="Verify Gigabit recovery and long-term trends" data-body="Confirm link recovery, check counters, and keep trends retention healthy so post-incident review stays easy.">3. Verify &amp; Retain</button>
+            </div>
+            <div class="step-detail-box" id="c-detail">
+              <span class="step-kicker">Step 1 · Baseline &amp; Telemetry</span>
+              <h4>Compare live throughput against normal baseline</h4>
+              <p>Confirm whether the issue is a full outage or silent degradation while core routing and HA nodes stay up.</p>
             </div>
           </div>
         </section>
+      </div>
 
-        <section id="network" class="tab-panel" role="tabpanel" aria-labelledby="tab-network" tabindex="0" hidden>
-          <div class="panel-inner">
-            <h2>ISP &amp; Core Networking</h2>
-            <p>Click any capability card to view focus areas in routing, access, and resilience.</p>
-            <div class="skills-grid">
-              <button class="skill-card" style="--card-color:#ee0000" aria-expanded="false" aria-controls="detail-mikrotik"><div class="skill-card-head"><svg class="mt-logo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,5 93.3,30 93.3,80 50,105 6.7,80 6.7,30" fill="var(--mikrotik-red)"/><path d="M28,75 L28,35 L50,58 L72,35 L72,75" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>MikroTik RouterOS</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-mikrotik">Core routing, dual-ISP failover, QoS traffic shaping, and interface diagnostics.</span></button>
-              <button class="skill-card" style="--card-color:#38bdf8" aria-expanded="false" aria-controls="detail-fttx"><div class="skill-card-head"><i class="fas fa-bolt skill-icon" style="color:#38bdf8" aria-hidden="true"></i><h3>FTTx / Last-Mile</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-fttx">Fiber access, OLT operations, and last-mile delivery stability.</span></button>
-              <button class="skill-card" style="--card-color:#1679A7" aria-expanded="false" aria-controls="detail-security"><div class="skill-card-head"><i class="fas fa-shield-halved skill-icon" style="color:#1679A7" aria-hidden="true"></i><h3>Network Security</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-security">Network segmentation, firewall policy, and telemetry-backed incident visibility.</span></button>
-              <button class="skill-card" style="--card-color:#818cf8" aria-expanded="false" aria-controls="detail-richerlink"><div class="skill-card-head"><i class="fas fa-broadcast-tower skill-icon" style="color:#818cf8" aria-hidden="true"></i><h3>Access &amp; Transport</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-richerlink">Optical transport and access network reliability across distributed sites.</span></button>
-            </div>
+      <div class="lab-section" id="troubleshooting">
+        <section class="lab-card reveal" aria-labelledby="ts-page-title">
+          <h2 id="ts-page-title">Basic Internet Troubleshooting (Windows &amp; PING)</h2>
+          <p>Inspired by my beginner Windows troubleshooting guide: start with <strong>PING</strong> (Packet Internet Groper) to check whether a destination IP or domain responds before guessing.</p>
+          <div class="cmd-guide">
+            <ol>
+              <li>Hold <code>Windows Key + R</code> to open <strong>Run</strong>.</li>
+              <li>Type <code>cmd</code> and press Enter to open <strong>Command Prompt</strong>.</li>
+              <li>Run <code>ping 8.8.8.8</code> (or another public/ISP DNS) to test IP reachability, and <code>ping google.com</code> (or another site) to test domain resolution.</li>
+            </ol>
           </div>
+          <div class="ping-buttons" role="group" aria-label="Simulate ping outputs">
+            <button type="button" class="step-pill active" data-ping="healthy">Test 1: Good Reply (8.8.8.8)</button>
+            <button type="button" class="step-pill" data-ping="timeout">Test 2: Request Timed Out</button>
+            <button type="button" class="step-pill" data-ping="dns">Test 3: IP Works, Domain Fails</button>
+          </div>
+          <div class="ping-terminal" id="ping-output" aria-live="polite">C:\Users\User&gt; ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=24ms TTL=56
+Reply from 8.8.8.8: bytes=32 time=25ms TTL=56
+
+Diagnosis: Reachability looks healthy. If a single website still has trouble, test another site or check local app/browser state.</div>
         </section>
 
-        <section id="mgmt" class="tab-panel" role="tabpanel" aria-labelledby="tab-mgmt" tabindex="0" hidden>
-          <div class="panel-inner">
-            <h2>Business Analysis, Process &amp; Strategy</h2>
-            <p>Click any capability card to see how business analysis connects with technical execution.</p>
-            <div class="skills-grid">
-              <button class="skill-card" style="--card-color:#ef4444" aria-expanded="false" aria-controls="detail-hospital"><div class="skill-card-head"><i class="fas fa-hospital-user skill-icon" style="color:#ef4444" aria-hidden="true"></i><h3>Healthcare &amp; EMR Ops</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-hospital">Streamlining clinical/admin workflows and on-premises specialty EMR solutions with data privacy in mind.</span></button>
-              <button class="skill-card" style="--card-color:#f97316" aria-expanded="false" aria-controls="detail-strategy"><div class="skill-card-head"><i class="fas fa-chess-knight skill-icon" style="color:#f97316" aria-hidden="true"></i><h3>BPMN &amp; Process Design</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-strategy">Mapping real handoffs, spotting bottlenecks early, and aligning workflows with business goals.</span></button>
-              <button class="skill-card" style="--card-color:#22c55e" aria-expanded="false" aria-controls="detail-finance"><div class="skill-card-head"><i class="fas fa-chart-line skill-icon" style="color:#22c55e" aria-hidden="true"></i><h3>Agile &amp; Value Delivery</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-finance">Translating stakeholder needs into iterative backlog slices with measurable operational impact.</span></button>
-              <button class="skill-card" style="--card-color:#a855f7" aria-expanded="false" aria-controls="detail-leadership"><div class="skill-card-head"><i class="fas fa-users-gear skill-icon" style="color:#a855f7" aria-hidden="true"></i><h3>Stakeholder Alignment</h3><span class="skill-hint">Details</span></div><span class="skill-detail" id="detail-leadership">Bridging leadership priorities, end-user habits, and engineering trade-offs smoothly.</span></button>
-            </div>
+        <section class="lab-card reveal" id="swot" aria-labelledby="swot-page-title">
+          <h2 id="swot-page-title">SWOT Analysis Explained</h2>
+          <p>SWOT stands for <strong>Strengths, Weaknesses, Opportunities, and Threats</strong>—a practical framework to take stock of internal capabilities and external conditions before making big operational or business moves.</p>
+          <div class="swot-tabs" role="tablist" aria-label="SWOT elements">
+            <button type="button" class="swot-btn active" data-swot="s">Strengths<span>Internal advantage</span></button>
+            <button type="button" class="swot-btn" data-swot="w">Weaknesses<span>Internal gap</span></button>
+            <button type="button" class="swot-btn" data-swot="o">Opportunities<span>External upside</span></button>
+            <button type="button" class="swot-btn" data-swot="t">Threats<span>External risk</span></button>
+          </div>
+          <div class="swot-box" id="swot-detail" aria-live="polite">
+            <h3>Strengths — What already works well inside your control</h3>
+            <p>Core skills, reliable infrastructure, or clear team routines that give you a head start when solving problems.</p>
+            <ul>
+              <li><strong>Technical + Process mix:</strong> Pairing hands-on routing/automation with BPMN/Agile and healthcare ops insight.</li>
+              <li><strong>Resilient foundations:</strong> Standardizing clear baselines and documented runbooks reduces guesswork.</li>
+            </ul>
           </div>
         </section>
       </div>
 
-      <section class="section-header reveal" aria-labelledby="solutions-title">
-        <h2 id="solutions-title">Core Problem-Solving Pillars</h2>
-        <p>How automation, local AI, process analysis, and healthcare workflows come together in practice.</p>
-      </section>
-      <div class="blog-grid reveal">
-        <div class="blog-card">
-          <div class="badge-row"><span class="tag-pill">n8n Automation</span><span class="tag-pill">Local LLM</span></div>
-          <h3>Event-Driven Triage &amp; Daily Ops Briefings</h3>
-          <p>Connects monitoring and operational signals into n8n workflows that group alerts and use local models to draft concise summaries—reducing manual checking while keeping sensitive data inside your environment.</p>
-          <div class="outcome-note">Outcome: Faster triage and calmer daily operations without external data leaks.</div>
+      <div class="portfolio-main">
+        <section class="section-header reveal" aria-labelledby="writing-title">
+          <h2 id="writing-title">Technical Writing</h2>
+          <p>Notes and guides on network engineering, troubleshooting, and strategic management.</p>
+        </section>
+        <div class="blog-grid reveal">
+          <a href="https://pinoytechshare.blogspot.com/2026/10/resolving-prc-portal-session-drops-in.html" class="blog-card" target="_blank" rel="noopener noreferrer"><h3>Resolving PRC Portal Session Drops in MikroTik Dual-WAN Environments</h3><p>Using TLS SNI (*.gov.ph) mangle steering to keep portal sessions stable without losing Dual-WAN PCC aggregated bandwidth.</p></a>
+          <a href="https://pinoytechshare.blogspot.com/2024/10/my-favorite-strategic-planning-tool-swot.html" class="blog-card" target="_blank" rel="noopener noreferrer"><h3>SWOT Analysis in Hospital Management</h3><p>Applying strategic tools to improve healthcare operational workflows.</p></a>
         </div>
-        <div class="blog-card">
-          <div class="badge-row"><span class="tag-pill">Business Analysis</span><span class="tag-pill">BPMN &amp; Agile</span><span class="tag-pill">EMR</span></div>
-          <h3>Process Clarity &amp; On-Premises EMR Workflows</h3>
-          <p>Turns fragmented clinic or team handoffs into clear BPMN flows and Agile increments, including custom on-premises specialty EMR and local AI concepts built around real staff routines and data privacy.</p>
-          <div class="outcome-note">Outcome: Less rework, clear ownership, and software that fits real workflows.</div>
-        </div>
-      </div>
-
-      <section class="walkthrough reveal" aria-labelledby="walkthrough-title">
-        <h2 id="walkthrough-title">Interactive Problem-Solving Walkthrough</h2>
-        <p class="walkthrough-intro">Switch scenarios and step through how each operational problem is analyzed and solved.</p>
-
-        <div class="scenario-tabs" role="tablist" aria-label="Problem-solving scenarios">
-          <button class="scenario-tab active" id="scenario-a-tab" role="tab" aria-selected="true" aria-controls="scenario-a" tabindex="0" data-scenario="scenario-a">n8n + Local LLM Triage</button>
-          <button class="scenario-tab" id="scenario-b-tab" role="tab" aria-selected="false" aria-controls="scenario-b" tabindex="-1" data-scenario="scenario-b">BPMN &amp; Agile EMR Flow</button>
-          <button class="scenario-tab" id="scenario-c-tab" role="tab" aria-selected="false" aria-controls="scenario-c" tabindex="-1" data-scenario="scenario-c">Silent Throughput Drop</button>
-        </div>
-
-        <div id="scenario-a" class="scenario-panel active" role="tabpanel" aria-labelledby="scenario-a-tab" tabindex="0">
-          <div class="scenario-copy">
-            <h3>Scenario 1 — Too Many Raw Alerts, Not Enough Context</h3>
-            <p>Pick a triage approach below to see the trade-off before automating:</p>
-          </div>
-          <div class="diagnostic-options" aria-label="Choose a triage approach">
-            <button type="button" class="diagnostic-option" data-choice="mute">Mute non-critical alerts</button>
-            <button type="button" class="diagnostic-option" data-choice="cloud-llm">Send all logs to external cloud AI</button>
-            <button type="button" class="diagnostic-option" data-choice="n8n-local">Correlate in n8n + summarize via local LLM</button>
-          </div>
-          <div class="decision-result" id="decision-result" role="status" aria-live="polite">
-            <strong id="decision-label"></strong>
-            <p id="decision-text"></p>
-          </div>
-        </div>
-
-        <div id="scenario-b" class="scenario-panel" role="tabpanel" aria-labelledby="scenario-b-tab" tabindex="0" hidden>
-          <div class="scenario-copy">
-            <h3>Scenario 2 — Fragmented Clinic / Ops Workflow to BPMN &amp; Agile</h3>
-            <p>Click a stage to see how a messy specialty EMR or operational process becomes a shipped improvement:</p>
-          </div>
-          <div class="stepper-controls" role="group" aria-label="BPMN and Agile steps">
-            <button type="button" class="step-pill active" data-target="b-detail" data-kicker="Step 1 · Discover &amp; Map (BPMN)" data-title="Expose actual handoffs and bottlenecks" data-body="Walk through real staff steps, wait states, and data entry duplicates before proposing tools or screens.">1. Map with BPMN</button>
-            <button type="button" class="step-pill" data-target="b-detail" data-kicker="Step 2 · Prioritize &amp; Scope (Agile)" data-title="Slice into focused, low-risk iterations" data-body="Turn stakeholder requirements into clear acceptance criteria and ship the highest-impact workflow first.">2. Slice with Agile</button>
-            <button type="button" class="step-pill" data-target="b-detail" data-kicker="Step 3 · Keep Data Local &amp; Verify" data-title="Protect sensitive records and measure relief" data-body="Keep clinical/operational data on-premises and validate that turnaround time and user friction actually improve.">3. Validate &amp; Govern</button>
-          </div>
-          <div class="step-detail-box" id="b-detail">
-            <span class="step-kicker">Step 1 · Discover &amp; Map (BPMN)</span>
-            <h4>Expose actual handoffs and bottlenecks</h4>
-            <p>Walk through real staff steps, wait states, and data entry duplicates before proposing tools or screens.</p>
-          </div>
-        </div>
-
-        <div id="scenario-c" class="scenario-panel" role="tabpanel" aria-labelledby="scenario-c-tab" tabindex="0" hidden>
-          <div class="scenario-copy">
-            <h3>Scenario 3 — Silent Throughput Drop on a Resilient Stack</h3>
-            <p>Click a stage to trace how a 1Gbps-to-100Mbps link downgrade is isolated cleanly:</p>
-          </div>
-          <div class="stepper-controls" role="group" aria-label="Troubleshooting steps">
-            <button type="button" class="step-pill active" data-target="c-detail" data-kicker="Step 1 · Baseline &amp; Telemetry" data-title="Compare live throughput against normal baseline" data-body="Confirm whether the issue is a full outage or silent degradation while core routing and HA nodes stay up.">1. Check Baseline</button>
-            <button type="button" class="step-pill" data-target="c-detail" data-kicker="Step 2 · Scope &amp; Isolate" data-title="Inspect link negotiation at the WAN boundary" data-body="Avoid random reboots or chasing unrelated LAN hosts; verify physical link speed, duplex, and interface state.">2. Isolate Link</button>
-            <button type="button" class="step-pill" data-target="c-detail" data-kicker="Step 3 · Restore &amp; Retain" data-title="Verify Gigabit recovery and long-term trends" data-body="Confirm link recovery, check counters, and keep trends retention healthy so post-incident review stays easy.">3. Verify &amp; Retain</button>
-          </div>
-          <div class="step-detail-box" id="c-detail">
-            <span class="step-kicker">Step 1 · Baseline &amp; Telemetry</span>
-            <h4>Compare live throughput against normal baseline</h4>
-            <p>Confirm whether the issue is a full outage or silent degradation while core routing and HA nodes stay up.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-header reveal" aria-labelledby="writing-title">
-        <h2 id="writing-title">Technical Writing</h2>
-        <p>Notes and guides on network engineering and strategic management.</p>
-      </section>
-      <div class="blog-grid reveal">
-        <a href="https://pinoytechshare.blogspot.com/" class="blog-card" target="_blank" rel="noopener noreferrer"><h3>QoS Configuration on MikroTik RouterOS v7</h3><p>Complete guide to MikroTik QoS, dual ISP load balancing, and advanced traffic shaping.</p></a>
-        <a href="https://pinoytechshare.blogspot.com/2024/10/my-favorite-strategic-planning-tool-swot.html" class="blog-card" target="_blank" rel="noopener noreferrer"><h3>SWOT Analysis in Hospital Management</h3><p>Applying strategic tools to improve healthcare operational workflows.</p></a>
       </div>
     </main>
 
@@ -554,7 +695,7 @@
       });
     });
 
-    document.querySelectorAll('.step-pill').forEach(pill => {
+    document.querySelectorAll('.step-pill[data-target]').forEach(pill => {
       pill.addEventListener('click', () => {
         const group = pill.parentElement;
         group.querySelectorAll('.step-pill').forEach(item => item.classList.remove('active'));
@@ -565,6 +706,86 @@
         box.querySelector('p').textContent = pill.dataset.body;
       });
     });
+
+    const pingOutputs = {
+      healthy: `C:\\Users\\User> ping 8.8.8.8\n\nPinging 8.8.8.8 with 32 bytes of data:\nReply from 8.8.8.8: bytes=32 time=24ms TTL=56\nReply from 8.8.8.8: bytes=32 time=25ms TTL=56\n\nStatus: GOOD CONNECTION — Reachability is up. Test another site if one specific service has trouble.`,
+      timeout: `C:\\Users\\User> ping 8.8.8.8\n\nPinging 8.8.8.8 with 32 bytes of data:\nRequest timed out.\nRequest timed out.\n\nStatus: REQUEST TIMED OUT — Check local adapter/cable/router first; if the line or upstream is down, report to your provider.`,
+      dns: `C:\\Users\\User> ping google.com\n\nPing request could not find host google.com. Please check the name and try again.\n\nStatus: NAME RESOLUTION ISSUE — If ping 8.8.8.8 replies, check DNS settings or try another target domain.`
+    };
+    const pingBox = document.getElementById('ping-output');
+    document.querySelectorAll('.ping-buttons .step-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ping-buttons .step-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        pingBox.textContent = pingOutputs[btn.dataset.ping];
+      });
+    });
+
+    const swotData = {
+      s: {
+        title: 'Strengths — What already works well inside your control',
+        desc: 'Internal capabilities, clear processes, or dependable tooling you can build on immediately.',
+        bullets: [
+          'Bridging hands-on infrastructure/automation with BPMN/Agile and healthcare ops context.',
+          'Using structured diagnostics instead of guesswork when issues appear.'
+        ]
+      },
+      w: {
+        title: 'Weaknesses — Internal gaps or bottlenecks to address',
+        desc: 'Areas where manual steps, single points of friction, or missing retention can slow teams down.',
+        bullets: [
+          'Reliance on manual checking or ad-hoc notes when workflows are not yet automated.',
+          'Short history retention or unclear handoffs if process standards are skipped.'
+        ]
+      },
+      o: {
+        title: 'Opportunities — External trends and improvements to tap',
+        desc: 'Helpful shifts or practical upgrades you can adopt to create higher value.',
+        bullets: [
+          'Automating repetitive triage with n8n and local LLMs while keeping data on-premises.',
+          'Simplifying clinic or team workflows with clear BPMN maps and iterative Agile slices.'
+        ]
+      },
+      t: {
+        title: 'Threats — External risks and constraints to plan around',
+        desc: 'Outside factors that can disrupt service, compliance, or delivery if ignored.',
+        bullets: [
+          'Data privacy and compliance exposure when sensitive records or logs leave local boundaries.',
+          'Silent degradation (like link speed drops or session resets) that goes unnoticed until peak load.'
+        ]
+      }
+    };
+    const swotBox = document.getElementById('swot-detail');
+    document.querySelectorAll('.swot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.swot-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const item = swotData[btn.dataset.swot];
+        swotBox.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p><ul>${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`;
+      });
+    });
+
+    const modeButtons = document.querySelectorAll('.mode-btn');
+    const portfolioSections = document.querySelectorAll('.portfolio-main');
+    function applyViewMode(mode, shouldScroll = false) {
+      modeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+      const labOnly = mode === 'lab';
+      portfolioSections.forEach(sec => { sec.hidden = labOnly; });
+      if (labOnly) {
+        document.querySelectorAll('#troubleshooting .reveal, #swot.reveal').forEach(el => el.classList.add('visible'));
+        if (shouldScroll) document.getElementById('troubleshooting').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    modeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode;
+        history.replaceState(null, '', mode === 'lab' ? '#troubleshooting' : '#top');
+        applyViewMode(mode, true);
+      });
+    });
+    if (window.location.hash === '#troubleshooting' || window.location.hash === '#swot') {
+      applyViewMode('lab', false);
+    }
 
     const availabilityButton = document.querySelector('.status-pill');
     const availabilityLabel = availabilityButton.querySelector('.status-label');
