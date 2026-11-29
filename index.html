@@ -285,7 +285,7 @@
       box-shadow: 0 20px 55px rgba(0,0,0,.22);
     }
     .lab-card h2 { font-family: var(--display); font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: 8px; }
-    .lab-card > p { color: var(--text-soft); font-size: .94rem; margin-bottom: 18px; max-width: 780px; }
+    .lab-card > p { color: var(--text-soft); font-size: .94rem; margin-bottom: 18px; max-width: 820px; }
     .cmd-guide {
       background: rgba(2,6,23,.7);
       border: 1px solid var(--border);
@@ -295,7 +295,7 @@
     }
     .cmd-guide ol { padding-left: 20px; color: var(--text-soft); font-size: .92rem; display: grid; gap: 6px; }
     .cmd-guide code { font-family: var(--mono); font-size: .84rem; color: var(--primary); background: rgba(56,189,248,.1); padding: 2px 7px; border-radius: 6px; }
-    .ping-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .ping-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .ping-terminal {
       font-family: var(--mono);
       font-size: .82rem;
@@ -306,8 +306,18 @@
       padding: 16px 18px;
       color: var(--text-soft);
       white-space: pre-wrap;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
+    .ping-context-note {
+      background: rgba(15,23,42,.75);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: .9rem;
+      color: var(--text-soft);
+    }
+    .ping-context-note strong { color: var(--accent); }
     .osi-guide {
       background: rgba(2,6,23,.55);
       border: 1px solid var(--border);
@@ -620,29 +630,35 @@
       <div class="lab-section" id="troubleshooting">
         <section class="lab-card reveal" aria-labelledby="ts-page-title">
           <h2 id="ts-page-title">Basic Internet Troubleshooting (Windows &amp; PING)</h2>
-          <p>Simple steps from my Windows troubleshooting guide: use <strong>PING</strong> (Packet Internet Groper) to check if an IP or website responds, then map what happens to the <strong>OSI layers</strong>.</p>
+          <p>Simple steps from my Windows troubleshooting guide—with extra real-world context so you can tell if the issue is your router, an unstable/congested line, ISP routing, or a specific website/DNS.</p>
 
           <div class="cmd-guide">
             <ol>
-              <li>Hold <code>Windows Key + R</code> to open <strong>Run</strong>.</li>
-              <li>Type <code>cmd</code> and press <code>Enter</code> to open <strong>Command Prompt</strong>.</li>
-              <li>Type <code>ping 8.8.8.8</code> (or another public/ISP DNS IP) to check IP reachability, or <code>ping google.com</code> (or another site) to check domain reachability.</li>
+              <li>Hold <code>Windows Key + R</code> to open <strong>Run</strong>, type <code>cmd</code>, and press <code>Enter</code>.</li>
+              <li>Check your local router/gateway first (e.g., <code>ping 192.168.1.1</code>), then test an external IP (<code>ping 8.8.8.8</code> or <code>ping 1.1.1.1</code> / ISP DNS).</li>
+              <li>Test a domain name (e.g., <code>ping google.com</code> or the affected site) and compare replies, timeouts, and response times (<code>ms</code>).</li>
             </ol>
           </div>
 
           <div class="ping-buttons" role="group" aria-label="Simulate ping outputs">
-            <button type="button" class="step-pill active" data-ping="healthy">Reply (8.8.8.8) — Good Connection</button>
-            <button type="button" class="step-pill" data-ping="timeout">Request Timed Out — Report to Provider</button>
-            <button type="button" class="step-pill" data-ping="dns">IP Works, Domain Fails — Check Name/DNS</button>
+            <button type="button" class="step-pill active" data-ping="local-ok">1. Local Router OK, WAN Drops</button>
+            <button type="button" class="step-pill" data-ping="healthy">2. Clean Reply (Low ms)</button>
+            <button type="button" class="step-pill" data-ping="lag-loss">3. Lag / Packet Loss (Choppy)</button>
+            <button type="button" class="step-pill" data-ping="dns">4. IP Works, Domain Fails</button>
           </div>
 
-          <div class="ping-terminal" id="ping-output" aria-live="polite">C:\Users\User&gt; ping 8.8.8.8
+          <div class="ping-terminal" id="ping-output" aria-live="polite">C:\Users\User&gt; ping 192.168.1.1
+Reply from 192.168.1.1: bytes=32 time=2ms TTL=64
 
-Pinging 8.8.8.8 with 32 bytes of data:
-Reply from 8.8.8.8: bytes=32 time=24ms TTL=56
-Reply from 8.8.8.8: bytes=32 time=25ms TTL=56
+C:\Users\User&gt; ping 8.8.8.8
+Request timed out.
+Request timed out.
 
-Reply from 8.8.8.8... -> Good connection. If one site has trouble, test another site.</div>
+Result: Your PC talks to the router fine, but traffic isn't getting out—check modem/WAN link or report to ISP.</div>
+
+          <div class="ping-context-note" id="ping-context" aria-live="polite">
+            <strong>Real-world context:</strong> Because the local gateway replies cleanly, your Wi-Fi/LAN card and basic router link are alive. The break is at the WAN/ISP edge or upstream—avoid blaming browser cache or reinstalling network drivers first.
+          </div>
 
           <div class="osi-guide" aria-label="Troubleshooting with OSI Layers">
             <div class="osi-guide-head">
@@ -652,19 +668,19 @@ Reply from 8.8.8.8... -> Good connection. If one site has trouble, test another 
             <ul class="osi-list">
               <li class="osi-item">
                 <strong>Layer 1–2 · Physical &amp; Data Link</strong>
-                <p>Check cable, Wi-Fi connection, port/modem lights, and local link before blaming the internet.</p>
+                <p>Cables, Wi-Fi signal/interference, switch/ONT port lights, and local link. If local ping or gateway fails, fix local connection/hardware first.</p>
               </li>
               <li class="osi-item">
                 <strong>Layer 3 · Network (IP &amp; Routing)</strong>
-                <p><code>ping 8.8.8.8</code> tests IP reachability; <code>Request timed out</code> points to local routing, gateway, or ISP line issues.</p>
+                <p>IP reachability (<code>8.8.8.8</code> / <code>1.1.1.1</code> / ISP DNS) and packet loss. Timeouts or high jitter here point to gateway, routing, congestion, or ISP line issues.</p>
               </li>
               <li class="osi-item">
                 <strong>Layer 4–6 · Transport, Session &amp; Presentation</strong>
-                <p>IP replies fine, but a specific port, portal session, or TLS/session handoff drops or gets blocked.</p>
+                <p>ICMP ping may pass, yet specific ports, VPN/portal sessions, or TLS handshakes stall or reset due to firewall rules, MTU/NAT issues, or path drops.</p>
               </li>
               <li class="osi-item">
                 <strong>Layer 7 · Application (DNS &amp; Service)</strong>
-                <p><code>8.8.8.8</code> works but <code>google.com</code> or a specific website/app fails due to DNS lookup or the site itself.</p>
+                <p>IP ping works, but <code>google.com</code> or a specific portal/app fails due to DNS resolution, local/ISP DNS filtering, or an outage on that service itself.</p>
               </li>
             </ul>
           </div>
@@ -882,17 +898,33 @@ Reply from 8.8.8.8... -> Good connection. If one site has trouble, test another 
       });
     });
 
-    const pingOutputs = {
-      healthy: `C:\\Users\\User> ping 8.8.8.8\n\nPinging 8.8.8.8 with 32 bytes of data:\nReply from 8.8.8.8: bytes=32 time=24ms TTL=56\nReply from 8.8.8.8: bytes=32 time=25ms TTL=56\n\nReply from 8.8.8.8... -> Good connection. If one site has trouble, test another site.`,
-      timeout: `C:\\Users\\User> ping 8.8.8.8\n\nPinging 8.8.8.8 with 32 bytes of data:\nRequest timed out.\nRequest timed out.\n\nRequest timed out. -> Check Layer 1-3 first; if the line or provider has an issue, report it to your provider.`,
-      dns: `C:\\Users\\User> ping google.com\n\nPing request could not find host google.com. Please check the name and try again.\n\nIf ping 8.8.8.8 replies but a domain fails -> Check Layer 7 (DNS name resolution) or test another site.`
+    const pingScenarios = {
+      'local-ok': {
+        terminal: `C:\\Users\\User> ping 192.168.1.1\nReply from 192.168.1.1: bytes=32 time=2ms TTL=64\n\nC:\\Users\\User> ping 8.8.8.8\nRequest timed out.\nRequest timed out.\n\nResult: Your PC talks to the router fine, but traffic isn't getting out—check modem/WAN link or report to ISP.`,
+        context: 'Because the local gateway replies cleanly, your Wi-Fi/LAN card and basic router link are alive. The break is at the WAN/ISP edge or upstream—avoid blaming browser cache or reinstalling network drivers first.'
+      },
+      healthy: {
+        terminal: `C:\\Users\\User> ping 192.168.1.1\nReply from 192.168.1.1: bytes=32 time=2ms TTL=64\n\nC:\\Users\\User> ping 1.1.1.1\nReply from 1.1.1.1: bytes=32 time=18ms TTL=57\n\nC:\\Users\\User> ping google.com\nReply from 142.250.190.78: bytes=32 time=19ms TTL=117\n\nResult: Local path, IP routing, and DNS name lookup are all responding normally.`,
+        context: 'If browsing or a specific portal still feels stuck despite clean ping replies, the issue is likely on Layer 4–7—such as a blocked port, session timeout, firewall rule, or the target server itself.'
+      },
+      'lag-loss': {
+        terminal: `C:\\Users\\User> ping 8.8.8.8\nReply from 8.8.8.8: bytes=32 time=22ms TTL=56\nRequest timed out.\nReply from 8.8.8.8: bytes=32 time=245ms TTL=56\nReply from 8.8.8.8: bytes=32 time=19ms TTL=56\n\nResult: Unstable path — intermittent drops or sudden latency spikes cause buffering, call drops, or disconnects.`,
+        context: 'In real operations, intermittent packet loss and spiky ms often feel worse than a clean outage. Check for heavy uploads/downloads saturating the link, weak Wi-Fi/cable interference, or ISP line instability.'
+      },
+      dns: {
+        terminal: `C:\\Users\\User> ping 8.8.8.8\nReply from 8.8.8.8: bytes=32 time=21ms TTL=56\n\nC:\\Users\\User> ping google.com\nPing request could not find host google.com. Please check the name and try again.\n\nResult: IP reachability works (Layer 3), but domain name lookup failed (Layer 7 / DNS).`,
+        context: 'The internet pipe is passing IP traffic, so the issue is translating names into IP addresses. Test another domain or verify your DNS server settings (local resolver, ISP DNS, or public DNS).'
+      }
     };
     const pingBox = document.getElementById('ping-output');
+    const pingContextBox = document.getElementById('ping-context');
     document.querySelectorAll('.ping-buttons .step-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.ping-buttons .step-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        pingBox.textContent = pingOutputs[btn.dataset.ping];
+        const item = pingScenarios[btn.dataset.ping];
+        pingBox.textContent = item.terminal;
+        pingContextBox.innerHTML = `<strong>Real-world context:</strong> ${item.context}`;
       });
     });
 
