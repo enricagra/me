@@ -630,21 +630,23 @@
       <div class="lab-section" id="troubleshooting">
         <section class="lab-card reveal" aria-labelledby="ts-page-title">
           <h2 id="ts-page-title">Basic Internet Troubleshooting (Windows &amp; PING)</h2>
-          <p>Simple steps from my Windows troubleshooting guide—with extra real-world context so you can tell if the issue is your router, an unstable/congested line, ISP routing, or a specific website/DNS.</p>
+          <p>Simple steps from my Windows troubleshooting guide—with extra real-world context so you can tell if the issue is your router, an unstable/congested line, ISP routing, path hops, or a specific website/portal.</p>
 
           <div class="cmd-guide">
             <ol>
               <li>Hold <code>Windows Key + R</code> to open <strong>Run</strong>, type <code>cmd</code>, and press <code>Enter</code>.</li>
               <li>Check your local router/gateway first (e.g., <code>ping 192.168.1.1</code>), then test an external IP (<code>ping 8.8.8.8</code> or <code>ping 1.1.1.1</code> / ISP DNS).</li>
-              <li>Test a domain name (e.g., <code>ping google.com</code> or the affected site) and compare replies, timeouts, and response times (<code>ms</code>).</li>
+              <li>Test a domain name (<code>ping google.com</code> or the affected site) and use <code>tracert</code> when ping succeeds but a portal/route still stalls or drops.</li>
             </ol>
           </div>
 
-          <div class="ping-buttons" role="group" aria-label="Simulate ping outputs">
+          <div class="ping-buttons" role="group" aria-label="Simulate ping and path outputs">
             <button type="button" class="step-pill active" data-ping="local-ok">1. Local Router OK, WAN Drops</button>
             <button type="button" class="step-pill" data-ping="healthy">2. Clean Reply (Low ms)</button>
             <button type="button" class="step-pill" data-ping="lag-loss">3. Lag / Packet Loss (Choppy)</button>
             <button type="button" class="step-pill" data-ping="dns">4. IP Works, Domain Fails</button>
+            <button type="button" class="step-pill" data-ping="app-stall">5. Ping OK, Portal/App Times Out</button>
+            <button type="button" class="step-pill" data-ping="tracert-hop">6. tracert Hop Slowdown / Drop</button>
           </div>
 
           <div class="ping-terminal" id="ping-output" aria-live="polite">C:\Users\User&gt; ping 192.168.1.1
@@ -668,19 +670,19 @@ Result: Your PC talks to the router fine, but traffic isn't getting out—check 
             <ul class="osi-list">
               <li class="osi-item">
                 <strong>Layer 1–2 · Physical &amp; Data Link</strong>
-                <p>Cables, Wi-Fi signal/interference, switch/ONT port lights, and local link. If local ping or gateway fails, fix local connection/hardware first.</p>
+                <p>Cables, Wi-Fi signal/interference, switch/ONT port lights, and local link. If local gateway ping fails, fix local connection/hardware first.</p>
               </li>
               <li class="osi-item">
                 <strong>Layer 3 · Network (IP &amp; Routing)</strong>
-                <p>IP reachability (<code>8.8.8.8</code> / <code>1.1.1.1</code> / ISP DNS) and packet loss. Timeouts or high jitter here point to gateway, routing, congestion, or ISP line issues.</p>
+                <p>IP reachability (<code>8.8.8.8</code> / <code>1.1.1.1</code> / ISP DNS), packet loss, and hop paths (<code>tracert</code>). Timeouts or high jitter point to routing, congestion, or ISP path issues.</p>
               </li>
               <li class="osi-item">
                 <strong>Layer 4–6 · Transport, Session &amp; Presentation</strong>
-                <p>ICMP ping may pass, yet specific ports, VPN/portal sessions, or TLS handshakes stall or reset due to firewall rules, MTU/NAT issues, or path drops.</p>
+                <p>ICMP ping may pass, yet specific ports, VPN/portal sessions, or TLS handshakes stall or drop due to firewall rules, MTU/NAT, or path policy.</p>
               </li>
               <li class="osi-item">
                 <strong>Layer 7 · Application (DNS &amp; Service)</strong>
-                <p>IP ping works, but <code>google.com</code> or a specific portal/app fails due to DNS resolution, local/ISP DNS filtering, or an outage on that service itself.</p>
+                <p>IP ping works, but <code>google.com</code> or a specific portal/app fails due to DNS resolution, DNS filtering, or an issue on that application server itself.</p>
               </li>
             </ul>
           </div>
@@ -914,6 +916,14 @@ Result: Your PC talks to the router fine, but traffic isn't getting out—check 
       dns: {
         terminal: `C:\\Users\\User> ping 8.8.8.8\nReply from 8.8.8.8: bytes=32 time=21ms TTL=56\n\nC:\\Users\\User> ping google.com\nPing request could not find host google.com. Please check the name and try again.\n\nResult: IP reachability works (Layer 3), but domain name lookup failed (Layer 7 / DNS).`,
         context: 'The internet pipe is passing IP traffic, so the issue is translating names into IP addresses. Test another domain or verify your DNS server settings (local resolver, ISP DNS, or public DNS).'
+      },
+      'app-stall': {
+        terminal: `C:\\Users\\User> ping portal.example.gov.ph\nReply from 203.0.113.45: bytes=32 time=28ms TTL=54\n\nC:\\Users\\User> tracert -d 203.0.113.45\n  1     2 ms     2 ms     2 ms  192.168.1.1\n  2    16 ms    17 ms    15 ms  10.20.0.1\n  3    28 ms    27 ms    29 ms  203.0.113.45\n\nResult: Host responds to ping, but the web portal/app still hangs or drops sessions—inspect Layer 4–7 (port/TLS/session/server).`,
+        context: 'A host replying to ping only proves basic Layer 3 reachability. Login loops, timeouts, or 502/504 errors on a portal or app often point to session resets, multi-WAN path switching, TLS/port blocks, or server load.'
+      },
+      'tracert-hop': {
+        terminal: `C:\\Users\\User> tracert 8.8.8.8\n  1     2 ms     2 ms     3 ms  192.168.1.1\n  2    18 ms    17 ms    19 ms  10.20.0.1\n  3   195 ms   212 ms   188 ms  isp-edge-gw.example.net\n  4     *        *        *     Request timed out.\n\nResult: Notice latency jumping around Hop 3—check local vs. upstream path and share hop details when escalating.`,
+        context: 'Tracing hops shows where delay or drops begin along the route. Note that some routers legitimately ignore ICMP trace packets, so confirm with repeated tests and endpoint behavior before drawing final conclusions.'
       }
     };
     const pingBox = document.getElementById('ping-output');
