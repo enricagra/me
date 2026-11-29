@@ -1,3 +1,6 @@
+My bad—tinanggal ko na nang tuluyan yung **QoS Configuration on MikroTik RouterOS v7** card na nasa screenshot (`image_d66300.png`) at pinalitan na ng **Resolving PRC Portal Session Drops in MikroTik Dual-WAN Environments** (`[https://pinoytechshare.blogspot.com/2026/10/resolving-prc-portal-session-drops-in.html](https://pinoytechshare.blogspot.com/2026/10/resolving-prc-portal-session-drops-in.html)`), kasama pa rin yung bagong **Troubleshooting & SWOT** lab.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -249,7 +252,6 @@
     .step-detail-box h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
     .step-detail-box p { font-size: .92rem; line-height: 1.65; color: var(--text-soft); }
 
-    /* Dedicated Troubleshooting & SWOT Section */
     .lab-section { margin: 48px 0; display: grid; gap: 22px; }
     .lab-card {
       background: var(--card-bg);
@@ -281,9 +283,6 @@
       color: var(--text-soft);
       white-space: pre-wrap;
     }
-    .ping-ok { color: var(--accent); font-weight: 500; }
-    .ping-warn { color: var(--warn); font-weight: 500; }
-    .ping-err { color: var(--danger); font-weight: 500; }
 
     .swot-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
     .swot-btn {
@@ -532,7 +531,7 @@ Pinging 8.8.8.8 with 32 bytes of data:
 Reply from 8.8.8.8: bytes=32 time=24ms TTL=56
 Reply from 8.8.8.8: bytes=32 time=25ms TTL=56
 
-Diagnosis: Reachability looks healthy. If a single website still has trouble, test another site or check local app/browser state.</div>
+Status: GOOD CONNECTION — Reachability is up. Test another site if one specific service has trouble.</div>
         </section>
 
         <section class="lab-card reveal" id="swot" aria-labelledby="swot-page-title">
@@ -548,7 +547,7 @@ Diagnosis: Reachability looks healthy. If a single website still has trouble, te
             <h3>Strengths — What already works well inside your control</h3>
             <p>Core skills, reliable infrastructure, or clear team routines that give you a head start when solving problems.</p>
             <ul>
-              <li><strong>Technical + Process mix:</strong> Pairing hands-on routing/automation with BPMN/Agile and healthcare ops insight.</li>
+              <li><strong>Technical + Process mix:</strong> Pairing hands-on routing/automation with BPMN/Agile and healthcare ops context.</li>
               <li><strong>Resilient foundations:</strong> Standardizing clear baselines and documented runbooks reduces guesswork.</li>
             </ul>
           </div>
@@ -808,3 +807,5 @@ Diagnosis: Reachability looks healthy. If a single website still has trouble, te
   </script>
 </body>
 </html>
+
+```
