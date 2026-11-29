@@ -116,7 +116,7 @@
     .status-pill:hover { background: rgba(16,185,129,.2); border-color: rgba(52,211,153,.55); transform: translateY(-1px); }
     .status-dot { width: 7px; height: 7px; background: #34d399; border-radius: 50%; box-shadow: 0 0 8px #34d399; animation: pulse 2s infinite; }
 
-    .hero { padding: 34px 0 38px; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; text-align: left; }
+    .hero { padding: 34px 0 38px; text-align: left; }
     .hero-eyebrow {
       font-family: var(--mono);
       font-size: .75rem;
@@ -146,34 +146,8 @@
       color: var(--text-soft);
       font-size: 1rem;
       line-height: 1.7;
-      margin-bottom: 18px;
-      max-width: 600px;
-    }
-    .hero-note {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      display: grid;
-      gap: 12px;
-    }
-    .hero-note-title {
-      font-family: var(--mono);
-      font-size: .72rem;
-      text-transform: uppercase;
-      letter-spacing: .09em;
-      color: var(--accent);
-    }
-    .hero-note p {
-      font-size: .88rem;
-      line-height: 1.6;
-      color: var(--text-soft);
-    }
-    .hero-note-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 4px;
+      margin-bottom: 12px;
+      max-width: 660px;
     }
 
     .tabs-container { position: sticky; top: 0; z-index: 100; background: rgba(2,6,23,.92); backdrop-filter: blur(16px); padding: 14px 0; margin: 14px -24px 28px; border-bottom: 1px solid var(--border); }
@@ -183,7 +157,7 @@
     .tab-btn:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-1px); }
     .tab-btn.active { background: var(--primary); color: var(--bg); border-color: var(--primary); font-weight: 700; box-shadow: 0 6px 18px rgba(56,189,248,.22); }
     .tab-btn:focus-visible, .skill-card:focus-visible, .blog-card:focus-visible, .social-btn:focus-visible, .status-pill:focus-visible,
-    .scenario-tab:focus-visible, .diagnostic-option:focus-visible, .step-pill:focus-visible, .mode-btn:focus-visible, .swot-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .scenario-tab:focus-visible, .diagnostic-option:focus-visible, .step-pill:focus-visible, .mode-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
@@ -383,31 +357,55 @@
       color: var(--text-soft);
     }
 
-    .swot-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
-    .swot-btn {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: rgba(255,255,255,.025);
-      color: var(--text-soft);
-      padding: 12px 14px;
-      text-align: left;
-      font: 700 .9rem var(--body);
-      transition: var(--transition);
+    .swot-square-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
-    .swot-btn span { display: block; font-family: var(--mono); font-size: .72rem; font-weight: 400; color: var(--text-dim); margin-top: 2px; }
-    .swot-btn:hover { border-color: var(--border-strong); color: var(--text); }
-    .swot-btn.active { border-color: var(--primary); background: rgba(56,189,248,.14); color: var(--text); }
-    .swot-box {
+    .swot-quadrant {
+      background: rgba(2,6,23,.65);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--primary);
-      background: rgba(2,6,23,.55);
       border-radius: 16px;
       padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .swot-box h3 { font-size: 1.04rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-    .swot-box p { font-size: .92rem; color: var(--text-soft); margin-bottom: 10px; }
-    .swot-box ul { padding-left: 20px; display: grid; gap: 6px; font-size: .9rem; color: var(--text-soft); }
+    .swot-quadrant-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148,163,184,.12);
+    }
+    .swot-quadrant-head h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .swot-tag {
+      font-family: var(--mono);
+      font-size: .7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56,189,248,.1);
+      color: var(--primary);
+      border: 1px solid rgba(56,189,248,.22);
+    }
+    .swot-quadrant p {
+      font-size: .88rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .swot-quadrant ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: .9rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
 
     footer { padding: 36px 0 44px; border-top: 1px solid var(--border); text-align: left; }
     .footer-copy { font-family: var(--mono); font-size: .76rem; color: var(--text-dim); letter-spacing: .06em; }
@@ -424,16 +422,16 @@
     }
     @media (min-width: 768px) {
       nav { flex-direction: row; justify-content: space-between; align-items: center; padding: 28px 0 18px; }
-      .hero { grid-template-columns: 1.25fr 0.85fr; gap: 32px; padding: 44px 0 36px; }
+      .hero { padding: 44px 0 36px; }
       .hero-line-1 { display: block; white-space: nowrap; }
       .hero-line-2 { display: block; }
       .osi-list { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .swot-square-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
       .blog-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
       .panel-inner { padding: 36px; }
       .walkthrough, .lab-card { padding: 34px 36px; }
       .diagnostic-options { grid-template-columns: repeat(3, 1fr); }
-      .swot-tabs { grid-template-columns: repeat(4, 1fr); }
       footer { display: flex; justify-content: space-between; align-items: center; }
       .socials { margin-top: 0; }
     }
@@ -472,24 +470,12 @@
 
     <main>
       <section class="hero reveal" aria-labelledby="hero-title">
-        <div>
-          <p class="hero-eyebrow">n8n Automation · Local AI · BPMN / Agile · EMR</p>
-          <h1 id="hero-title">
-            <span class="hero-line-1">Practical <em>Problem-Solving</em></span>
-            <span class="hero-line-2">For Real Operations.</span>
-          </h1>
-          <p class="hero-desc">MBA/MHM &amp; Systems Engineer helping teams untangle manual workflows, noisy alerts, and process bottlenecks through n8n automation, local LLM pipelines, BPMN/Agile alignment, and resilient infrastructure.</p>
-        </div>
-
-        <aside class="hero-note" aria-label="Summary of focus">
-          <span class="hero-note-title">How I Approach Work</span>
-          <p>Start with how people actually work, isolate the real bottleneck without guessing, and keep sensitive operational or clinical data inside your own environment.</p>
-          <div class="hero-note-tags">
-            <span class="tag-pill">n8n + Local LLM</span>
-            <span class="tag-pill">BPMN &amp; Agile</span>
-            <span class="tag-pill">EMR &amp; Infra</span>
-          </div>
-        </aside>
+        <p class="hero-eyebrow">n8n Automation · Local AI · BPMN / Agile · EMR</p>
+        <h1 id="hero-title">
+          <span class="hero-line-1">Practical <em>Problem-Solving</em></span>
+          <span class="hero-line-2">For Real Operations.</span>
+        </h1>
+        <p class="hero-desc">MBA/MHM &amp; Systems Engineer helping teams untangle manual workflows, noisy alerts, and process bottlenecks through n8n automation, local LLM pipelines, BPMN/Agile alignment, and resilient infrastructure.</p>
       </section>
 
       <div class="portfolio-main">
@@ -677,21 +663,57 @@ Reply from 8.8.8.8... -> Good connection. If one site has trouble, test another 
         </section>
 
         <section class="lab-card reveal" id="swot" aria-labelledby="swot-page-title">
-          <h2 id="swot-page-title">SWOT Analysis Explained</h2>
-          <p>SWOT stands for <strong>Strengths, Weaknesses, Opportunities, and Threats</strong>—a practical framework to take stock of internal capabilities and external conditions before making big operational or business moves.</p>
-          <div class="swot-tabs" role="tablist" aria-label="SWOT elements">
-            <button type="button" class="swot-btn active" data-swot="s">Strengths<span>Internal advantage</span></button>
-            <button type="button" class="swot-btn" data-swot="w">Weaknesses<span>Internal gap</span></button>
-            <button type="button" class="swot-btn" data-swot="o">Opportunities<span>External upside</span></button>
-            <button type="button" class="swot-btn" data-swot="t">Threats<span>External risk</span></button>
-          </div>
-          <div class="swot-box" id="swot-detail" aria-live="polite">
-            <h3>Strengths — What already works well inside your control</h3>
-            <p>Core skills, reliable infrastructure, or clear team routines that give you a head start when solving problems.</p>
-            <ul>
-              <li><strong>Technical + Process mix:</strong> Pairing hands-on routing/automation with BPMN/Agile and healthcare ops context.</li>
-              <li><strong>Resilient foundations:</strong> Standardizing clear baselines and documented runbooks reduces guesswork.</li>
-            </ul>
+          <h2 id="swot-page-title">SWOT Analysis — Simple Example: Cooking Adobo</h2>
+          <p>SWOT stands for <strong>Strengths, Weaknesses, Opportunities, and Threats</strong>. Para madaling tandaan, isipin natin sa simpleng problema tulad ng <strong>pagluluto ng adobo</strong>: ano ang nasa loob ng kusina natin, at ano ang nasa labas na puwedeng makatulong o makasira?</p>
+
+          <div class="swot-square-grid" aria-label="4-Quadrant SWOT Grid">
+            <div class="swot-quadrant">
+              <div class="swot-quadrant-head">
+                <h3>Strengths</h3>
+                <span class="swot-tag">Internal · Helpful</span>
+              </div>
+              <p>Mga lamang mo na sa kusina at sa paggawa.</p>
+              <ul>
+                <li>Kumpleto na ang toyo, suka, bawang, paminta, at dahon ng laurel.</li>
+                <li>Kabisa mo na kung kailan hihinaan ang apoy para lumambot ang karne nang hindi nadudurog.</li>
+              </ul>
+            </div>
+
+            <div class="swot-quadrant">
+              <div class="swot-quadrant-head">
+                <h3>Weaknesses</h3>
+                <span class="swot-tag">Internal · Gap</span>
+              </div>
+              <p>Mga kulang o nakasanayang puwedeng sumabit.</p>
+              <ul>
+                <li>Madalas maalat o maasim kapag tantyahan lang at walang sukat.</li>
+                <li>Walang timer o bantay kapag nag-multitask, kaya muntik nang matuyuan.</li>
+              </ul>
+            </div>
+
+            <div class="swot-quadrant">
+              <div class="swot-quadrant-head">
+                <h3>Opportunities</h3>
+                <span class="swot-tag">External · Upside</span>
+              </div>
+              <p>Mga bagay sa paligid na puwedeng magpaganda ng luto.</p>
+              <ul>
+                <li>May pambili ng mas magandang hiwa ng karne o dagdag sangkap tulad ng patatas o itlog.</li>
+                <li>May recipe notes o batch prep para mas mabilis at pare-pareho ang lasa sa susunod.</li>
+              </ul>
+            </div>
+
+            <div class="swot-quadrant">
+              <div class="swot-quadrant-head">
+                <h3>Threats</h3>
+                <span class="swot-tag">External · Risk</span>
+              </div>
+              <p>Mga panganib sa labas na kailangang paghandaan.</p>
+              <ul>
+                <li>Biglang brownout o paghina ng gas/apoy habang kumukulo pa ang karne.</li>
+                <li>Mabilis mapanis sa mainit na panahon kung hindi naitabi o na-reheat nang tama.</li>
+              </ul>
+            </div>
           </div>
         </section>
       </div>
@@ -859,50 +881,6 @@ Reply from 8.8.8.8... -> Good connection. If one site has trouble, test another 
         document.querySelectorAll('.ping-buttons .step-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         pingBox.textContent = pingOutputs[btn.dataset.ping];
-      });
-    });
-
-    const swotData = {
-      s: {
-        title: 'Strengths — What already works well inside your control',
-        desc: 'Internal capabilities, clear processes, or dependable tooling you can build on immediately.',
-        bullets: [
-          'Bridging hands-on infrastructure/automation with BPMN/Agile and healthcare ops context.',
-          'Using structured diagnostics instead of guesswork when issues appear.'
-        ]
-      },
-      w: {
-        title: 'Weaknesses — Internal gaps or bottlenecks to address',
-        desc: 'Areas where manual steps, single points of friction, or missing retention can slow teams down.',
-        bullets: [
-          'Reliance on manual checking or ad-hoc notes when workflows are not yet automated.',
-          'Short history retention or unclear handoffs if process standards are skipped.'
-        ]
-      },
-      o: {
-        title: 'Opportunities — External trends and improvements to tap',
-        desc: 'Helpful shifts or practical upgrades you can adopt to create higher value.',
-        bullets: [
-          'Automating repetitive triage with n8n and local LLMs while keeping data on-premises.',
-          'Simplifying clinic or team workflows with clear BPMN maps and iterative Agile slices.'
-        ]
-      },
-      t: {
-        title: 'Threats — External risks and constraints to plan around',
-        desc: 'Outside factors that can disrupt service, compliance, or delivery if ignored.',
-        bullets: [
-          'Data privacy and compliance exposure when sensitive records or logs leave local boundaries.',
-          'Silent degradation (like link speed drops or session resets) that goes unnoticed until peak load.'
-        ]
-      }
-    };
-    const swotBox = document.getElementById('swot-detail');
-    document.querySelectorAll('.swot-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.swot-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const item = swotData[btn.dataset.swot];
-        swotBox.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p><ul>${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`;
       });
     });
 
