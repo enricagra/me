@@ -312,27 +312,6 @@
     }
     .lab-card h2 { font-family: var(--display); font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: 8px; }
     .lab-card > p { color: var(--text-soft); font-size: .94rem; margin-bottom: 18px; max-width: 780px; }
-    .feynman-analogy {
-      background: rgba(56,189,248,.07);
-      border: 1px solid rgba(56,189,248,.22);
-      border-radius: 14px;
-      padding: 15px 18px;
-      margin-bottom: 16px;
-    }
-    .feynman-label {
-      font-family: var(--mono);
-      font-size: .73rem;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: var(--primary);
-      display: block;
-      margin-bottom: 4px;
-    }
-    .feynman-analogy p {
-      color: var(--text-soft);
-      font-size: .92rem;
-      line-height: 1.65;
-    }
     .cmd-guide {
       background: rgba(2,6,23,.7);
       border: 1px solid var(--border);
@@ -353,28 +332,54 @@
       padding: 16px 18px;
       color: var(--text-soft);
       white-space: pre-wrap;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
-    .feynman-breakdown {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+    .osi-guide {
       background: rgba(2,6,23,.55);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
     }
-    .feynman-item h3 {
+    .osi-guide-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .osi-guide-head h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .osi-guide-head span {
       font-family: var(--mono);
-      font-size: .75rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
+      font-size: .73rem;
       color: var(--accent);
+    }
+    .osi-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .osi-item {
+      border: 1px solid rgba(148,163,184,.14);
+      background: rgba(15,23,42,.65);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .osi-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--primary);
       margin-bottom: 4px;
     }
-    .feynman-item p {
-      font-size: .91rem;
-      line-height: 1.62;
+    .osi-item p {
+      font-size: .89rem;
+      line-height: 1.55;
       color: var(--text-soft);
     }
 
@@ -422,7 +427,7 @@
       .hero { grid-template-columns: 1.25fr 0.85fr; gap: 32px; padding: 44px 0 36px; }
       .hero-line-1 { display: block; white-space: nowrap; }
       .hero-line-2 { display: block; }
-      .feynman-breakdown { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .osi-list { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
       .blog-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
       .panel-inner { padding: 36px; }
@@ -621,25 +626,20 @@
       <div class="lab-section" id="troubleshooting">
         <section class="lab-card reveal" aria-labelledby="ts-page-title">
           <h2 id="ts-page-title">Basic Internet Troubleshooting (Windows &amp; PING)</h2>
-          <p>Inspired by my beginner Windows troubleshooting guide—explained with the <strong>Feynman Technique</strong>: put it in plain, everyday words first so anyone can follow why a test passes or fails before touching settings.</p>
-
-          <div class="feynman-analogy">
-            <span class="feynman-label">Feynman Analogy · What is PING really doing?</span>
-            <p>Think of <strong>PING</strong> like sending a quick <em>"Are you there?"</em> note to a house and waiting to see if someone answers back. Using an IP address like <code>8.8.8.8</code> is like checking by <strong>house number</strong>, while using a name like <code>google.com</code> is like looking it up in a <strong>phonebook</strong> first. Testing both tells you whether the road is open or only the name lookup is stuck.</p>
-          </div>
+          <p>Simple steps from my Windows troubleshooting guide: use <strong>PING</strong> (Packet Internet Groper) to check if an IP or website responds, then map what happens to the <strong>OSI layers</strong>.</p>
 
           <div class="cmd-guide">
             <ol>
               <li>Hold <code>Windows Key + R</code> to open <strong>Run</strong>.</li>
-              <li>Type <code>cmd</code> and press Enter to open <strong>Command Prompt</strong>.</li>
-              <li>Run <code>ping 8.8.8.8</code> (or another public/ISP DNS) to test IP reachability, and <code>ping google.com</code> (or another site) to test domain resolution.</li>
+              <li>Type <code>cmd</code> and press <code>Enter</code> to open <strong>Command Prompt</strong>.</li>
+              <li>Type <code>ping 8.8.8.8</code> (or another public/ISP DNS IP) to check IP reachability, or <code>ping google.com</code> (or another site) to check domain reachability.</li>
             </ol>
           </div>
 
           <div class="ping-buttons" role="group" aria-label="Simulate ping outputs">
-            <button type="button" class="step-pill active" data-ping="healthy">Test 1: Good Reply (8.8.8.8)</button>
-            <button type="button" class="step-pill" data-ping="timeout">Test 2: Request Timed Out</button>
-            <button type="button" class="step-pill" data-ping="dns">Test 3: IP Works, Domain Fails</button>
+            <button type="button" class="step-pill active" data-ping="healthy">Reply (8.8.8.8) — Good Connection</button>
+            <button type="button" class="step-pill" data-ping="timeout">Request Timed Out — Report to Provider</button>
+            <button type="button" class="step-pill" data-ping="dns">IP Works, Domain Fails — Check Name/DNS</button>
           </div>
 
           <div class="ping-terminal" id="ping-output" aria-live="polite">C:\Users\User&gt; ping 8.8.8.8
@@ -648,21 +648,31 @@ Pinging 8.8.8.8 with 32 bytes of data:
 Reply from 8.8.8.8: bytes=32 time=24ms TTL=56
 Reply from 8.8.8.8: bytes=32 time=25ms TTL=56
 
-Status: GOOD CONNECTION — Reachability is up. Test another site if one specific service has trouble.</div>
+Reply from 8.8.8.8... -> Good connection. If one site has trouble, test another site.</div>
 
-          <div class="feynman-breakdown" id="feynman-ping-context" aria-live="polite">
-            <div class="feynman-item">
-              <h3>In Plain Words</h3>
-              <p id="feynman-meaning">Your device sent a small note out and got a fast reply back—meaning the basic path to the outside internet is working.</p>
+          <div class="osi-guide" aria-label="Troubleshooting with OSI Layers">
+            <div class="osi-guide-head">
+              <h3>Using OSI Layers to Pinpoint Where It Fails</h3>
+              <span>Bottom-up check</span>
             </div>
-            <div class="feynman-item">
-              <h3>What It Usually Means</h3>
-              <p id="feynman-cause">Your Wi-Fi/cable, router, and ISP connection are passing traffic normally. If one app or website still won't load, that specific site or service may be having its own issue.</p>
-            </div>
-            <div class="feynman-item">
-              <h3>Next Step to Check</h3>
-              <p id="feynman-next">Try <code>ping google.com</code> to confirm names resolve too, then test the specific website or app that felt slow or stuck.</p>
-            </div>
+            <ul class="osi-list">
+              <li class="osi-item">
+                <strong>Layer 1–2 · Physical &amp; Data Link</strong>
+                <p>Check cable, Wi-Fi connection, port/modem lights, and local link before blaming the internet.</p>
+              </li>
+              <li class="osi-item">
+                <strong>Layer 3 · Network (IP &amp; Routing)</strong>
+                <p><code>ping 8.8.8.8</code> tests IP reachability; <code>Request timed out</code> points to local routing, gateway, or ISP line issues.</p>
+              </li>
+              <li class="osi-item">
+                <strong>Layer 4–6 · Transport, Session &amp; Presentation</strong>
+                <p>IP replies fine, but a specific port, portal session, or TLS/session handoff drops or gets blocked.</p>
+              </li>
+              <li class="osi-item">
+                <strong>Layer 7 · Application (DNS &amp; Service)</strong>
+                <p><code>8.8.8.8</code> works but <code>google.com</code> or a specific website/app fails due to DNS lookup or the site itself.</p>
+              </li>
+            </ul>
           </div>
         </section>
 
@@ -838,39 +848,17 @@ Status: GOOD CONNECTION — Reachability is up. Test another site if one specifi
       });
     });
 
-    const pingScenarios = {
-      healthy: {
-        terminal: `C:\\Users\\User> ping 8.8.8.8\n\nPinging 8.8.8.8 with 32 bytes of data:\nReply from 8.8.8.8: bytes=32 time=24ms TTL=56\nReply from 8.8.8.8: bytes=32 time=25ms TTL=56\n\nStatus: GOOD CONNECTION — Reachability is up. Test another site if one specific service has trouble.`,
-        meaning: 'Your device sent a small note out and got a fast reply back—meaning the basic path to the outside internet is working.',
-        cause: 'Your Wi-Fi/cable, router, and ISP connection are passing traffic normally. If one app or website still won\'t load, that specific site or service may be having its own issue.',
-        next: 'Try ping google.com to confirm names resolve too, then test the specific website or app that felt slow or stuck.'
-      },
-      timeout: {
-        terminal: `C:\\Users\\User> ping 8.8.8.8\n\nPinging 8.8.8.8 with 32 bytes of data:\nRequest timed out.\nRequest timed out.\n\nStatus: REQUEST TIMED OUT — Check local adapter/cable/router first; if the line or upstream is down, report to your provider.`,
-        meaning: 'Your note went out, or couldn\'t get back, and nobody answered before waiting ran out.',
-        cause: 'Either your local connection (Wi-Fi off, loose cable, or stuck router/modem) is blocking traffic, or the ISP/upstream line has a drop or outage.',
-        next: 'Check your Wi-Fi/Ethernet link and modem/router lights first—then report to your ISP with clear details if your local gear looks normal.'
-      },
-      dns: {
-        terminal: `C:\\Users\\User> ping google.com\n\nPing request could not find host google.com. Please check the name and try again.\n\nStatus: NAME RESOLUTION ISSUE — If ping 8.8.8.8 replies, check DNS settings or try another target domain.`,
-        meaning: 'The road itself works, but your computer could not translate the website name into a number address.',
-        cause: 'Think of DNS as a phonebook lookup: if 8.8.8.8 answers but a domain name fails, the name lookup step is stuck or misconfigured.',
-        next: 'Check DNS configuration or try another domain to see if it\'s a single site name or a broader DNS lookup issue.'
-      }
+    const pingOutputs = {
+      healthy: `C:\\Users\\User> ping 8.8.8.8\n\nPinging 8.8.8.8 with 32 bytes of data:\nReply from 8.8.8.8: bytes=32 time=24ms TTL=56\nReply from 8.8.8.8: bytes=32 time=25ms TTL=56\n\nReply from 8.8.8.8... -> Good connection. If one site has trouble, test another site.`,
+      timeout: `C:\\Users\\User> ping 8.8.8.8\n\nPinging 8.8.8.8 with 32 bytes of data:\nRequest timed out.\nRequest timed out.\n\nRequest timed out. -> Check Layer 1-3 first; if the line or provider has an issue, report it to your provider.`,
+      dns: `C:\\Users\\User> ping google.com\n\nPing request could not find host google.com. Please check the name and try again.\n\nIf ping 8.8.8.8 replies but a domain fails -> Check Layer 7 (DNS name resolution) or test another site.`
     };
     const pingBox = document.getElementById('ping-output');
-    const meaningEl = document.getElementById('feynman-meaning');
-    const causeEl = document.getElementById('feynman-cause');
-    const nextEl = document.getElementById('feynman-next');
     document.querySelectorAll('.ping-buttons .step-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.ping-buttons .step-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const data = pingScenarios[btn.dataset.ping];
-        pingBox.textContent = data.terminal;
-        meaningEl.textContent = data.meaning;
-        causeEl.textContent = data.cause;
-        nextEl.textContent = data.next;
+        pingBox.textContent = pingOutputs[btn.dataset.ping];
       });
     });
 
