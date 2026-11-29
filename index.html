@@ -101,7 +101,8 @@
     .tab-btn { flex: 0 0 auto; cursor: pointer; padding: 10px 20px; border: 1px solid var(--border); background: rgba(255,255,255,.03); color: var(--text-dim); border-radius: 12px; font: 700 .8rem var(--sans); transition: var(--transition); }
     .tab-btn:hover { color: var(--text); border-color: rgba(56,189,248,.35); transform: translateY(-2px); }
     .tab-btn.active { background: var(--primary); color: var(--bg); border-color: var(--primary); box-shadow: 0 6px 15px rgba(56,189,248,.2); }
-    .tab-btn:focus-visible, .skill-card:focus-visible, .blog-card:focus-visible, .social-btn:focus-visible, .status-pill:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .tab-btn:focus-visible, .skill-card:focus-visible, .blog-card:focus-visible, .social-btn:focus-visible, .status-pill:focus-visible,
+    .scenario-tab:focus-visible, .diagnostic-option:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
@@ -134,6 +135,68 @@
     .blog-card h3 { font-size: 1.1rem; margin-bottom: 8px; line-height: 1.3; font-weight: 700; padding-right: 24px; color: var(--primary); }
     .blog-card p { font-size: .85rem; color: var(--text-dim); }
 
+    .showcase-grid { margin-bottom: 40px; }
+
+    .walkthrough {
+      margin: 10px 0 50px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.12);
+    }
+    .walkthrough h2 { font-size: 1.45rem; letter-spacing: -.02em; }
+    .walkthrough-intro { color: var(--text-dim); font-size: .86rem; margin: 8px 0 20px; }
+    .scenario-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 16px; }
+    .scenario-tabs::-webkit-scrollbar { display: none; }
+    .scenario-tab {
+      flex: 0 0 auto;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,.03);
+      color: var(--text-dim);
+      padding: 9px 12px;
+      font: 700 .72rem var(--sans);
+      transition: var(--transition);
+    }
+    .scenario-tab:hover { color: var(--text); border-color: rgba(56,189,248,.35); }
+    .scenario-tab.active { background: var(--primary); color: var(--bg); border-color: var(--primary); }
+    .scenario-panel { display: none; }
+    .scenario-panel.active { display: block; }
+    .scenario-panel.entering { animation: slideIn .42s ease-out; }
+    .scenario-copy h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .scenario-copy p { color: var(--text-dim); font-size: .82rem; }
+    .diagnostic-options { display: grid; gap: 8px; margin: 14px 0; }
+    .diagnostic-option {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,.025);
+      color: var(--text);
+      text-align: left;
+      padding: 11px 12px;
+      font: 600 .76rem var(--sans);
+      transition: var(--transition);
+    }
+    .diagnostic-option:hover { border-color: rgba(56,189,248,.38); background: rgba(56,189,248,.06); }
+    .diagnostic-option.selected { border-color: var(--primary); background: rgba(56,189,248,.1); }
+    .decision-result {
+      display: none;
+      border-left: 2px solid var(--primary);
+      background: rgba(2,6,23,.38);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .decision-result.visible { display: block; }
+    .decision-result strong { color: var(--primary); font-family: var(--mono); font-size: .68rem; text-transform: uppercase; }
+    .decision-result p { color: var(--text-dim); font-size: .78rem; margin-top: 5px; }
+    .flow-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .flow-step { border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; background: rgba(255,255,255,.025); }
+    .flow-step span { display: block; color: var(--primary); font: 700 .58rem var(--mono); margin-bottom: 5px; }
+    .flow-step p { font-size: .7rem; line-height: 1.45; }
+
     footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: left; }
     .footer-copy { font-family: var(--mono); font-size: .7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .1em; }
     .socials { display: flex; justify-content: flex-start; gap: 14px; margin-top: 20px; }
@@ -156,6 +219,8 @@
       .skills-grid { grid-template-columns: repeat(4,1fr); gap: 20px; }
       .blog-grid { grid-template-columns: 1fr 1fr; }
       .panel-inner { padding: 50px; }
+      .walkthrough { padding: 34px 40px; }
+      .diagnostic-options { grid-template-columns: repeat(3, 1fr); }
       footer { display: flex; justify-content: space-between; align-items: center; }
       .socials { margin-top: 0; }
     }
@@ -207,18 +272,10 @@
             <h2>Cloud Systems</h2>
             <p>Expertise in multi-cloud deployment and automated governance.</p>
             <div class="skills-grid">
-              <button class="skill-card" style="--card-color:#FF9900" aria-expanded="false" aria-controls="detail-aws">
-                <i class="fab fa-aws skill-icon" style="color:#FF9900" aria-hidden="true"></i><h3>AWS Cloud</h3><span class="skill-detail" id="detail-aws">Infrastructure · IaC · Governance</span>
-              </button>
-              <button class="skill-card" style="--card-color:#0078D4" aria-expanded="false" aria-controls="detail-azure">
-                <i class="fab fa-microsoft skill-icon" style="color:#0078D4" aria-hidden="true"></i><h3>Azure ARM</h3><span class="skill-detail" id="detail-azure">ARM templates · Identity · Automation</span>
-              </button>
-              <button class="skill-card" style="--card-color:#FCC624" aria-expanded="false" aria-controls="detail-rhel">
-                <i class="fab fa-linux skill-icon" style="color:#FCC624" aria-hidden="true"></i><h3>RHEL Linux</h3><span class="skill-detail" id="detail-rhel">Administration · Hardening · Operations</span>
-              </button>
-              <button class="skill-card" style="--card-color:#4EAA25" aria-expanded="false" aria-controls="detail-bash">
-                <i class="fas fa-terminal skill-icon" style="color:#4EAA25" aria-hidden="true"></i><h3>Bash Script</h3><span class="skill-detail" id="detail-bash">Automation · Monitoring · Deployment</span>
-              </button>
+              <button class="skill-card" style="--card-color:#FF9900" aria-expanded="false" aria-controls="detail-aws"><i class="fab fa-aws skill-icon" style="color:#FF9900" aria-hidden="true"></i><h3>AWS Cloud</h3><span class="skill-detail" id="detail-aws">Infrastructure · IaC · Governance</span></button>
+              <button class="skill-card" style="--card-color:#0078D4" aria-expanded="false" aria-controls="detail-azure"><i class="fab fa-microsoft skill-icon" style="color:#0078D4" aria-hidden="true"></i><h3>Azure ARM</h3><span class="skill-detail" id="detail-azure">ARM templates · Identity · Automation</span></button>
+              <button class="skill-card" style="--card-color:#FCC624" aria-expanded="false" aria-controls="detail-rhel"><i class="fab fa-linux skill-icon" style="color:#FCC624" aria-hidden="true"></i><h3>RHEL Linux</h3><span class="skill-detail" id="detail-rhel">Administration · Hardening · Operations</span></button>
+              <button class="skill-card" style="--card-color:#4EAA25" aria-expanded="false" aria-controls="detail-bash"><i class="fas fa-terminal skill-icon" style="color:#4EAA25" aria-hidden="true"></i><h3>Bash Script</h3><span class="skill-detail" id="detail-bash">Automation · Monitoring · Deployment</span></button>
             </div>
           </div>
         </section>
@@ -228,18 +285,10 @@
             <h2>ISP &amp; Core Networking</h2>
             <p>Specializing in last-mile FTTx/EOC and high-availability routing.</p>
             <div class="skills-grid">
-              <button class="skill-card" style="--card-color:#ee0000" aria-expanded="false" aria-controls="detail-mikrotik">
-                <svg class="mt-logo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,5 93.3,30 93.3,80 50,105 6.7,80 6.7,30" fill="var(--mikrotik-red)"/><path d="M28,75 L28,35 L50,58 L72,35 L72,75" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>MikroTik</h3><span class="skill-detail" id="detail-mikrotik">RouterOS · Routing · QoS · Failover</span>
-              </button>
-              <button class="skill-card" style="--card-color:#38bdf8" aria-expanded="false" aria-controls="detail-fttx">
-                <i class="fas fa-bolt skill-icon" style="color:#38bdf8" aria-hidden="true"></i><h3>FTTx / OLT</h3><span class="skill-detail" id="detail-fttx">Fiber access · OLT · Last-mile delivery</span>
-              </button>
-              <button class="skill-card" style="--card-color:#1679A7" aria-expanded="false" aria-controls="detail-security">
-                <i class="fas fa-shield-halved skill-icon" style="color:#1679A7" aria-hidden="true"></i><h3>Security</h3><span class="skill-detail" id="detail-security">Segmentation · Firewalls · Hardening</span>
-              </button>
-              <button class="skill-card" style="--card-color:#818cf8" aria-expanded="false" aria-controls="detail-richerlink">
-                <i class="fas fa-broadcast-tower skill-icon" style="color:#818cf8" aria-hidden="true"></i><h3>Richerlink</h3><span class="skill-detail" id="detail-richerlink">Access networks · Optical transport</span>
-              </button>
+              <button class="skill-card" style="--card-color:#ee0000" aria-expanded="false" aria-controls="detail-mikrotik"><svg class="mt-logo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,5 93.3,30 93.3,80 50,105 6.7,80 6.7,30" fill="var(--mikrotik-red)"/><path d="M28,75 L28,35 L50,58 L72,35 L72,75" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>MikroTik</h3><span class="skill-detail" id="detail-mikrotik">RouterOS · Routing · QoS · Failover</span></button>
+              <button class="skill-card" style="--card-color:#38bdf8" aria-expanded="false" aria-controls="detail-fttx"><i class="fas fa-bolt skill-icon" style="color:#38bdf8" aria-hidden="true"></i><h3>FTTx / OLT</h3><span class="skill-detail" id="detail-fttx">Fiber access · OLT · Last-mile delivery</span></button>
+              <button class="skill-card" style="--card-color:#1679A7" aria-expanded="false" aria-controls="detail-security"><i class="fas fa-shield-halved skill-icon" style="color:#1679A7" aria-hidden="true"></i><h3>Security</h3><span class="skill-detail" id="detail-security">Segmentation · Firewalls · Hardening</span></button>
+              <button class="skill-card" style="--card-color:#818cf8" aria-expanded="false" aria-controls="detail-richerlink"><i class="fas fa-broadcast-tower skill-icon" style="color:#818cf8" aria-hidden="true"></i><h3>Richerlink</h3><span class="skill-detail" id="detail-richerlink">Access networks · Optical transport</span></button>
             </div>
           </div>
         </section>
@@ -257,6 +306,43 @@
           </div>
         </section>
       </div>
+
+      <section class="section-header reveal" aria-labelledby="infrastructure-title"><h2 id="infrastructure-title">Distributed Infrastructure &amp; AIOps</h2></section>
+      <div class="blog-grid showcase-grid reveal">
+        <div class="blog-card"><h3>4-Node Proxmox VE High Availability &amp; Ceph</h3><p>Multi-node HA failover, Ceph shared storage, node affinity rules, and lightweight LXC container isolation for efficient service operations.</p></div>
+        <div class="blog-card"><h3>Automated Observability &amp; AIOps Workflows</h3><p>Zabbix monitoring, Suricata and Wazuh telemetry, plus n8n and a local LLM to produce daily health/security briefings and triage alerts.</p></div>
+      </div>
+
+      <section class="walkthrough reveal" aria-labelledby="walkthrough-title">
+        <h2 id="walkthrough-title">Interactive Architecture &amp; Troubleshooting Walkthrough</h2>
+        <p class="walkthrough-intro">Test a first action, then see the operational trade-offs and isolation path.</p>
+
+        <div class="scenario-tabs" role="tablist" aria-label="Troubleshooting scenarios">
+          <button class="scenario-tab active" id="scenario-a-tab" role="tab" aria-selected="true" aria-controls="scenario-a" tabindex="0" data-scenario="scenario-a">Silent Throughput Drop</button>
+          <button class="scenario-tab" id="scenario-b-tab" role="tab" aria-selected="false" aria-controls="scenario-b" tabindex="-1" data-scenario="scenario-b">Node / Storage Resilience</button>
+          <button class="scenario-tab" id="scenario-c-tab" role="tab" aria-selected="false" aria-controls="scenario-c" tabindex="-1" data-scenario="scenario-c">Automated Daily Ops Digest</button>
+        </div>
+
+        <div id="scenario-a" class="scenario-panel active" role="tabpanel" aria-labelledby="scenario-a-tab" tabindex="0">
+          <div class="scenario-copy"><h3>Scenario A — Silent Throughput Drop</h3><p>Baseline traffic has fallen, but no WAN outage alarm has fired. Choose an initial diagnostic action.</p></div>
+          <div class="diagnostic-options" aria-label="Choose a diagnostic action">
+            <button type="button" class="diagnostic-option" data-choice="reboot">Reboot ISP gateway immediately</button>
+            <button type="button" class="diagnostic-option" data-choice="lan">Inspect LAN hosts first</button>
+            <button type="button" class="diagnostic-option" data-choice="wan">Check WAN link negotiation &amp; baseline telemetry</button>
+          </div>
+          <div class="decision-result" id="decision-result" role="status" aria-live="polite"><strong id="decision-label"></strong><p id="decision-text"></p></div>
+        </div>
+
+        <div id="scenario-b" class="scenario-panel" role="tabpanel" aria-labelledby="scenario-b-tab" tabindex="0" hidden>
+          <div class="scenario-copy"><h3>Scenario B — Node / Storage Resilience</h3><p>A compute node loses service. Affinity and HA rules keep placement predictable while Ceph preserves shared state.</p></div>
+          <div class="flow-strip"><div class="flow-step"><span>1 · ISOLATE</span><p>Fence the failed node and stop uncertain placement.</p></div><div class="flow-step"><span>2 · MIGRATE</span><p>Move eligible workloads by HA priority and node affinity.</p></div><div class="flow-step"><span>3 · RECOVER</span><p>Ceph-backed data remains available as services restart on healthy nodes.</p></div></div>
+        </div>
+
+        <div id="scenario-c" class="scenario-panel" role="tabpanel" aria-labelledby="scenario-c-tab" tabindex="0" hidden>
+          <div class="scenario-copy"><h3>Scenario C — Automated Daily Ops Digest</h3><p>n8n correlates events into an operator-ready summary instead of sending isolated alerts.</p></div>
+          <div class="flow-strip"><div class="flow-step"><span>1 · COLLECT</span><p>Zabbix health, Suricata network signals, and Wazuh security events.</p></div><div class="flow-step"><span>2 · CORRELATE</span><p>n8n normalizes severity and identifies patterns or repeated alerts.</p></div><div class="flow-step"><span>3 · EXPLAIN</span><p>A local LLM drafts a briefing and prioritizes human triage.</p></div></div>
+        </div>
+      </section>
 
       <section class="section-header reveal" aria-labelledby="writing-title"><h2 id="writing-title">Technical Writing</h2></section>
       <div class="blog-grid reveal">
@@ -318,24 +404,78 @@
     document.querySelectorAll('.skill-card').forEach(card => {
       card.addEventListener('click', () => {
         const willOpen = !card.classList.contains('open');
-
         card.parentElement.querySelectorAll('.skill-card').forEach(otherCard => {
           otherCard.classList.remove('open');
           otherCard.setAttribute('aria-expanded', 'false');
         });
-
         if (willOpen) {
           card.classList.add('open');
           card.setAttribute('aria-expanded', 'true');
         }
       });
-
       card.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
           card.classList.remove('open');
           card.setAttribute('aria-expanded', 'false');
           card.focus();
         }
+      });
+    });
+
+    const scenarioTabs = [...document.querySelectorAll('.scenario-tab')];
+    function showScenario(tabId, button) {
+      document.querySelectorAll('.scenario-panel').forEach(panel => {
+        panel.hidden = true;
+        panel.classList.remove('active', 'entering');
+      });
+      scenarioTabs.forEach(tab => {
+        tab.classList.remove('active');
+        tab.setAttribute('aria-selected', 'false');
+        tab.setAttribute('tabindex', '-1');
+      });
+      const panel = document.getElementById(tabId);
+      panel.hidden = false;
+      panel.classList.add('active', 'entering');
+      button.classList.add('active');
+      button.setAttribute('aria-selected', 'true');
+      button.setAttribute('tabindex', '0');
+    }
+    scenarioTabs.forEach((button, index) => {
+      button.addEventListener('click', () => showScenario(button.dataset.scenario, button));
+      button.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        let next;
+        if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = scenarioTabs.length - 1;
+        else next = (index + (event.key === 'ArrowRight' ? 1 : -1) + scenarioTabs.length) % scenarioTabs.length;
+        scenarioTabs[next].focus();
+        scenarioTabs[next].click();
+      });
+    });
+
+    const decisionDetails = {
+      reboot: {
+        label: 'Higher disruption risk',
+        text: 'A reboot restores state quickly but destroys evidence and may mask a negotiation, ISP, or SFP fault. Use it only after isolating whether the gateway itself is implicated.'
+      },
+      lan: {
+        label: 'Useful secondary check',
+        text: 'LAN inspection is valid when host-side congestion or endpoint failures are plausible, but checking every host first can miss the shared WAN boundary. Confirm the path and baseline first.'
+      },
+      wan: {
+        label: 'Best first diagnostic',
+        text: 'Compare link speed/duplex, interface errors, SFP optics, WAN telemetry, and baseline utilization. Then isolate LAN-vs-WAN, test a known-good path, and change configuration only after the evidence is clear.'
+      }
+    };
+    document.querySelectorAll('.diagnostic-option').forEach(option => {
+      option.addEventListener('click', () => {
+        document.querySelectorAll('.diagnostic-option').forEach(item => item.classList.remove('selected'));
+        option.classList.add('selected');
+        const result = decisionDetails[option.dataset.choice];
+        document.getElementById('decision-label').textContent = result.label;
+        document.getElementById('decision-text').textContent = result.text;
+        document.getElementById('decision-result').classList.add('visible');
       });
     });
 
